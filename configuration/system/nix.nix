@@ -1,5 +1,22 @@
 { pkgs, username, ... }:
 
+let
+  # 第三方缓存的公钥。这里用 mkAfter 追加到 trusted-public-keys 主字段，
+  # 而不是放进 extra-trusted-public-keys —— 实测后者在本机的 nix 上不参与
+  # substituter 的签名校验：`nix config show` 能看到这些 key，但下载
+  # lantian 的路径时仍报 "ignoring substitute ... as it's not trusted"，
+  # 只有用 --option trusted-public-keys 显式传入才能生效。
+  thirdPartyKeys = [
+    "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
+    "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+    "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    "nekobox.cachix.org-1:bRpp0vZK2Uq/vnydXC+uuOmFJW3W6fN4PI5PDy4iD+s="
+    "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+    "cook-nixvim.cachix.org-1:LjCZ3VSYrcwTQxHpd834EIswdkfHoSd/EsKUYLRruF4="
+    "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+  ];
+in
+
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -14,15 +31,8 @@
     "https://nix-community.cachix.org"
   ];
 
-  nix.settings.extra-trusted-public-keys = [
-    "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
-    "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
-    "noctalia.cachix.org-1:pCOR47nnMeo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    "nekobox.cachix.org-1:bRpp0vZK2Uq/vnydXC+uuOmFJW3W6fN4PI5PDy4iD+s="
-    "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-    "cook-nixvim.cachix.org-1:LjCZ3VSYrcwTQxHpd834EIswdkfHoSd/EsKUYLRruF4="
-    "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-  ];
+  nix.settings.trusted-public-keys = pkgs.lib.mkAfter thirdPartyKeys;
+  nix.settings.extra-trusted-public-keys = thirdPartyKeys;
 
   nixpkgs.config = {
     allowUnfree = true;
