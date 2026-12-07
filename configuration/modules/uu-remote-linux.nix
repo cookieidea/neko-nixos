@@ -26,4 +26,9 @@
       UU_DESKTOP_BACKEND = "wayland";
     };
   };
+
+  # 上游模块把服务挂到 graphical-session.target 上，登录即自启。
+  # 这里清空 wantedBy：保留服务定义，需要时手动
+  # `systemctl --user start uuremote-native` 启动。
+  systemd.user.services.uuremote-native.wantedBy = lib.mkForce [ ];
 }
