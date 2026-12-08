@@ -1,10 +1,11 @@
 # Home Manager 用户配置入口：聚合 configuration/home/ 下的各模块
-{ noctalia, ... }:
+{ noctalia, axolotl-launcher, ... }:
 
 {
   imports = [
     # Noctalia V5（原生 C++ shell）HM 模块
     noctalia.homeModules.default
+    axolotl-launcher.homeModules
 
     ./home/session          # 会话变量 + systemd user 服务
     ./home/packages         # home.packages（按用途分类）

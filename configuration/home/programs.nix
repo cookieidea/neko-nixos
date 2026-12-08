@@ -3,6 +3,8 @@
 
 {
   programs = {
+    axolotl-launcher.enable = true;
+
     git = {
       enable = true;
       settings = {

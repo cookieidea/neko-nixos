@@ -106,6 +106,13 @@
         inputs.nixpkgs.follows = "nixpkgs";
       };
 
+      # Minecraft 启动器。锁在 v1.11.4 —— Axolotl-Cachix 标注该 commit
+      # 的 x86_64-linux 产物已缓存（✅），跟 main 也是同一个 commit。
+      # 不让 nixpkgs follows：缓存在上游自己的 nixpkgs 上构建。
+      axolotl-launcher = {
+        url = "git+https://github.com/Axolotl-Launcher/Axolotl?rev=f456e3688ae4b5494d5669255959ce630b29d15f";
+      };
+
       # 非官方 UU 远程 Linux 被控端（GPL-3.0，Rust），替代官方的 uuyc deb。
       # 自带 packages / overlays / nixosModules。
       uu-remote-linux = {

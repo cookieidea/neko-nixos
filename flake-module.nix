@@ -23,6 +23,7 @@
         nixcord
         linuxqq-wayland-fix
         neko-pkgs
+        axolotl-launcher
         uu-remote-linux
         ;
 
@@ -80,6 +81,7 @@
             fenix
             nix-vscode-extensions
             nixcord
+            axolotl-launcher
             ;
         };
       };
