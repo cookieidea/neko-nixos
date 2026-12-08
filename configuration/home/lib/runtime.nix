@@ -6,12 +6,6 @@ rec {
   # Python site-packages 相对路径（供 mpvRifeWrapped 注入 PYTHONPATH）
   pySite = pkgs.python3.sitePackages;
 
-  # Minecraft 运行库只注入相关 wrapper，避免污染整个用户 session。
-  # libopenal 的 JACK 后端为运行时 dlopen（NEEDED 查不到）。
-  mcJavaLibPath =
-    "${pkgs.pipewire.jack}/lib:${pkgs.stdenv.cc.cc.lib}/lib";
-
-
   # mpv + VapourSynth/RIFE。
   # 上游把 mpv-unwrapped 的 lua 参数改名为 lua5_2_compat，此处跟随。
   mpvRifeWrapped = (pkgs.mpv.override {
