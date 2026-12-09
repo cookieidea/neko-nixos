@@ -1,5 +1,5 @@
 # Home activation：初始化可写配置、壁纸和 mark-shot。
-{ hmLib, pkgs, lib, selfPackages, ... }:
+{ hmLib, pkgs, lib, ... }:
 
 {
   home.activation.noctaliaV5Seed = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
