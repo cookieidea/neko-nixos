@@ -94,7 +94,7 @@
       url = "github:nixpak/nixpak";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixpkgs.url = "git+https://mirrors.nju.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
+    nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1";
     noctalia.url = "git+https://github.com/noctalia-dev/noctalia.git?ref=cachix";
     noctalia-greeter = {
       url = "git+https://github.com/noctalia-dev/noctalia-greeter?ref=main";
