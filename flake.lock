@@ -29,7 +29,7 @@
       "locked": {
         "lastModified": 1796646856,
         "narHash": "sha256-rAGIHh1i+PygjaERJOeByqAWLyUsKNAPV2eKwxxpmaY=",
-        "ref": "refs/heads/main",
+        "ref": "HEAD",
         "rev": "f456e3688ae4b5494d5669255959ce630b29d15f",
         "revCount": 9480,
         "submodules": true,
@@ -906,11 +906,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1796763623,
-        "narHash": "sha256-dQ75iyKGt+UJWJ3raTljJP9Kj4PAt8gslrGn2DnjuoQ=",
+        "lastModified": 1796827839,
+        "narHash": "sha256-TsVg0wffXpz3zAy1fYXqUxQz8YDI97zxIIcoJWW/QWE=",
         "ref": "cachix",
-        "rev": "6465dad5b0eaf93e0c3f7150446a0994469ecdb8",
-        "revCount": 6590,
+        "rev": "78341335af25431d6c3b7dc587c81d00599d889d",
+        "revCount": 6591,
         "type": "git",
         "url": "https://github.com/noctalia-dev/noctalia.git"
       },
