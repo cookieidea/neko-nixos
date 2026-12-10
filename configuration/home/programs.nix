@@ -48,6 +48,12 @@
         # 必须显式启用 Vencord，否则装出来的只是原版 Discord
         # （两者都关时 nixcord 会给出 warning）。
         vencord.enable = true;
+        # 原生 Phoenix 客户端 + Sunbird 插件运行时。Electron 版保留，
+        # 菜单里会多一个 Phoenix。
+        phoenix = {
+          enable = true;
+          sunbird.enable = true;
+        };
       };
     };
 
@@ -63,5 +69,24 @@
     };
 
     # niri 配置由 xdg.configFile 部署。
+  };
+
+  # nixcord 给 Phoenix 的 desktop 入口写的是 Icon=internet-chat（任何主题里
+  # 都没有这个名字），包里自带的图标也没链进 profile，菜单里会没图标。
+  # 这里覆盖同名的 desktop 文件，图标从仓库里的 dotfiles 取。
+  home.file.".local/share/applications/com.discord.libdiscord.desktop" = {
+    force = true;
+    text = ''
+      [Desktop Entry]
+      Categories=Network;InstantMessaging
+      Exec=discord-phoenix %u
+      GenericName=Instant Messenger
+      Icon=${./dotfiles/discord-phoenix.png}
+      MimeType=x-scheme-handler/discord
+      Name=Discord Phoenix
+      StartupWMClass=com.discord.libdiscord
+      Type=Application
+      Version=1.5
+    '';
   };
 }
