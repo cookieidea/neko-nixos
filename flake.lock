@@ -549,11 +549,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796476693,
-        "narHash": "sha256-LLE5TR8TialkdjEtqoTMMzEAXSDHEeCs0Mt0Iuqbw60=",
+        "lastModified": 1796976598,
+        "narHash": "sha256-fZzt0sG1RmQgMQigOCjsQ8GpT/riMXtbT0H0nyfuVIM=",
         "owner": "cookieidea",
         "repo": "nur-packages",
-        "rev": "4baef062653651e552f35499c62ae4fb6f5d8efb",
+        "rev": "333b21833d9902062c3115f8adda6bbe230169b3",
         "type": "github"
       },
       "original": {

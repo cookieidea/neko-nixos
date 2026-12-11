@@ -20,6 +20,7 @@ let
 
     # 游戏。
     bedrockboot = pkgs.bedrockboot;
+    deadlock-mod-manager = pkgs.deadlock-mod-manager;
 
     # 终端。
     tabby-terminal = pkgs.tabby-terminal;
