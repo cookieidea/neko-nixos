@@ -10,4 +10,9 @@
     # Deadlock 的 MOD 管理器（自建包，上游只发 deb）。
     selfPackages.deadlock-mod-manager
   ];
+
+  # we-proton 放进 Steam 的 compatibilitytools.d —— Steam 和 Bottles 都从
+  # 这个目录扫 Proton 运行器（Bottles 不读 STEAM_EXTRA_COMPAT_TOOLS_PATHS）。
+  home.file.".local/share/Steam/compatibilitytools.d/we-proton-ge11-14-34".source =
+    selfPackages.we-proton-bin.steamcompattool;
 }
