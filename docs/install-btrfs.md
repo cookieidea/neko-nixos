@@ -21,7 +21,6 @@ default user: cookie
 | 分区 | 文件系统 | 挂载/用途 |
 |---|---|---|
 | ESP | FAT32 | `/boot` |
-| SWAP | linux-swap | swap / 休眠 |
 | 根分区 | Btrfs | `/` |
 
 Btrfs 子卷：
@@ -58,14 +57,13 @@ nmtui
 cfdisk /dev/nvme0n1
 
 mkfs.fat -F32 -n BOOT /dev/nvme0n1p1
-mkswap -L SWAP /dev/nvme0n1p2
-mkfs.btrfs -f -L nixos /dev/nvme0n1p3
+mkfs.btrfs -f -L nixos /dev/nvme0n1p2
 ```
 
 创建子卷：
 
 ```bash
-mount /dev/nvme0n1p3 /mnt
+mount /dev/nvme0n1p2 /mnt
 
 btrfs subvolume create /mnt/@
 btrfs subvolume create /mnt/@home
@@ -78,15 +76,13 @@ umount /mnt
 ## 3. 挂载
 
 ```bash
-mount -o subvol=@,compress=zstd,noatime /dev/nvme0n1p3 /mnt
+mount -o subvol=@,compress=zstd,noatime /dev/nvme0n1p2 /mnt
 mkdir -p /mnt/{boot,home,nix,.snapshots}
 
-mount -o subvol=@home,compress=zstd,noatime /dev/nvme0n1p3 /mnt/home
-mount -o subvol=@nix,compress=zstd,noatime /dev/nvme0n1p3 /mnt/nix
-mount -o subvol=@snapshots,noatime /dev/nvme0n1p3 /mnt/.snapshots
+mount -o subvol=@home,compress=zstd,noatime /dev/nvme0n1p2 /mnt/home
+mount -o subvol=@nix,compress=zstd,noatime /dev/nvme0n1p2 /mnt/nix
+mount -o subvol=@snapshots,noatime /dev/nvme0n1p2 /mnt/.snapshots
 mount /dev/nvme0n1p1 /mnt/boot
-
-swapon /dev/disk/by-label/SWAP
 ```
 
 检查：
