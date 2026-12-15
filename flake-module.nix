@@ -100,6 +100,8 @@
             (import ./configuration/overlays { inherit nix-cachyos-kernel; })
             nix-flatpak.nixosModules.nix-flatpak
             linuxqq-wayland-fix.nixosModules.default
+            nix-cachyos-kernel.nixosModules.cachyos-eac
+            nix-cachyos-kernel.nixosModules.epic-eac
             uu-remote-linux.nixosModules.default
           ];
         };

@@ -10,6 +10,7 @@
     ./system/security-users.nix
     ./system/secrets.nix
     ./system/packages.nix
+    ./system/eac.nix
     ./device.nix
     ./modules.nix
   ];

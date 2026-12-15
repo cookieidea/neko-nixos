@@ -1,21 +1,22 @@
-# 内核、GRUB 和启动参数。
-{ pkgs, ... }:
+# 内核、systemd-boot 和启动参数。
+{ ... }:
 
 {
-  boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-rt-bore;
-
   # Chromium、Java、Waydroid 等高 VMA 应用使用更大的映射上限。
   boot.kernel.sysctl."vm.max_map_count" = 262144;
 
   boot.loader.timeout = 10;
-  boot.loader.grub = {
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot = {
     enable = true;
-    useOSProber = true;
-    efiSupport = true;
-    device = "nodev";
     configurationLimit = 20;
-    efiInstallAsRemovable = true;
-    theme = ../assets/grub-theme/aris/Alice;
+    # systemd-boot 没有 os-prober，Windows 手动加一条。
+    extraEntries = {
+      "windows.conf" = ''
+        title Windows Boot Manager
+        efi /EFI/Microsoft/Boot/bootmgfw.efi
+      '';
+    };
   };
 
   boot.supportedFilesystems = [ "btrfs" ];
