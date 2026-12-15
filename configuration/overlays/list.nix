@@ -69,18 +69,4 @@
     };
   })
 
-  # 微信：nixpkgs 的 wechat 先校验上游 deb 的 crc/version-id，不匹配才回退
-  # web.archive.org 的存档。腾讯已把 4.1.13.26 换成 4.1.13.29，导致退到
-  # archive.org；而 archive.org 对本机 IP 段限流（429），构建直接失败。
-  #
-  # 这里直接指向腾讯原始地址并配上实际哈希（4.1.13.29）。等 nixpkgs 自己
-  # 更新到新版（届时 crc 校验会重新匹配上游）就可以删掉这段 override。
-  (_final: prev: {
-    wechat = prev.wechat.overrideAttrs (_old: {
-      src = prev.fetchurl {
-        url = "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb";
-        hash = "sha256-1bIcbiEYaliywv1BcSpO+Q+UUnNZMaa4UA6FxbCROws=";
-      };
-    });
-  })
 ]
