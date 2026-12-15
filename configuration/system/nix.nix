@@ -15,6 +15,7 @@ let
     "cook-nixvim.cachix.org-1:LjCZ3VSYrcwTQxHpd834EIswdkfHoSd/EsKUYLRruF4="
     "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     "axlmc.cachix.org-1:dmsRJqFQqLMfvRveerHV3DxDCW1wq1N+TX1+dryYWZU="
+    "fenix.cachix.org-1:ecJhr+RdYEdcVgUkjruiYhjbBloIEGov7bos90cZi0Q="
   ];
 in
 
@@ -33,6 +34,7 @@ in
     "https://cache.numtide.com"
     "https://cook-nixvim.cachix.org"
     "https://nix-community.cachix.org"
+    "https://fenix.cachix.org"
   ];
 
   nix.settings.trusted-public-keys = pkgs.lib.mkAfter thirdPartyKeys;
