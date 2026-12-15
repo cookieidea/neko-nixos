@@ -5,6 +5,9 @@ gestures {
 }
 
 input {
+    // 电源键交给 logind 处理（默认 niri 会接管并改成睡眠）。
+    disable-power-key-handling
+
     keyboard {
         xkb
 
