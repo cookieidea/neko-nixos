@@ -18,6 +18,7 @@
   programs.steam.extraCompatPackages = with pkgs; [ proton-ge-bin ];
   programs.steam.remotePlay.openFirewall = true;
   programs.steam.dedicatedServer.openFirewall = true;
+  programs.steam.gamescopeSession.enable = true;
 
   virtualisation.libvirtd.enable = true;
   virtualisation.waydroid.enable = true;
