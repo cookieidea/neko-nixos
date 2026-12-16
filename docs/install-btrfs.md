@@ -60,36 +60,26 @@ git clone https://github.com/cookieidea/neko-nixos.git
 cd neko-nixos
 ```
 
-## 3. 分区并挂载（disko）
-
-**会清掉整块盘**（`--mode destroy,format,mount`）。
-
-```bash
-sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
-  --mode destroy,format,mount ./configuration/device/disk-config.nix
-```
-
-检查：
-
-```bash
-mount | grep /mnt
-lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
-```
-
-## 4. 安装仓库
+## 3. 安装（一条命令）
 
 ```bash
 cd /tmp/neko-nixos
 sudo bash install.sh cookie /mnt
 ```
 
-`install.sh` 找不到 `hardware-configuration.nix` 时会**自动**运行：
+`install.sh` 会在 `$MNT` 未挂载时**自动**用 disko 分区、格式化并挂载（会先确认；**会清掉整块盘**，`--mode destroy,format,mount` + `configuration/device/disk-config.nix`），然后再：
+
+- 找不到 `hardware-configuration.nix` 时自动运行 `nixos-generate-config --no-filesystems --root /mnt`
+  （`--no-filesystems`：fileSystems 由 disko 的 disk-config 提供，不要重复生成）；
+- 把目标机生成的 hardware-config 部署为 `configuration/device/hardware-config.nix`；
+- 预构建 → `nixos-install` → 设用户密码。
+
+也可以手动先跑 disko（已挂载时 `install.sh` 不会再跑）：
 
 ```bash
-nixos-generate-config --no-filesystems --root /mnt
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+  --mode destroy,format,mount ./configuration/device/disk-config.nix
 ```
-
-`--no-filesystems`：fileSystems 由 disko 的 disk-config 提供，不要重复生成。该文件记录目标机的硬件模块（不再有 fileSystems / swapDevices），**不要复制其他机器的 hardware configuration**；安装脚本会把目标机生成的文件部署为 `configuration/device/hardware-config.nix`。
 
 安装阶段通过 `NIX_CONFIG` 临时追加仓库配置的 Nix mirror / Cachix，因此 live environment 尚未应用系统 Nix 配置时也可以使用这些缓存。
 
@@ -102,6 +92,8 @@ nixos-generate-config --no-filesystems --root /mnt
   ↓
 设置 username
   ↓
+$MNT 未挂载 → disko 分区挂载
+  ↓
 自动生成/保留目标 hardware-config
   ↓
 复制仓库到 /mnt/etc/nixos
@@ -113,7 +105,7 @@ nixos-install
 设置用户密码
 ```
 
-## 5. 首次启动
+## 4. 首次启动
 
 ```bash
 reboot
@@ -142,7 +134,7 @@ sudo snapper -c root list
 sudo snapper -c home list
 ```
 
-## 6. 密码与 SSH
+## 5. 密码与 SSH
 
 安装脚本会在 `nixos-install` 后交互执行：
 
@@ -154,7 +146,7 @@ passwd <用户名>
 
 SSH 只允许 public key authentication，并禁止 root 直接登录。
 
-## 7. 休眠
+## 6. 休眠
 
 没有 swap 分区 → 不支持休眠；EAC 内核也没开 `CONFIG_HIBERNATION`（`/sys/power/state` 只有 `freeze mem`）。
 
@@ -166,7 +158,7 @@ systemctl suspend
 
 内存压力由 zram 兜底（`configuration/system/nix.nix` 的 `zramSwap`）。
 
-## 8. Snapper
+## 7. Snapper
 
 查看快照：
 
@@ -184,7 +176,7 @@ sudo snapper -c home create -d "before-change"
 
 NixOS generation 和 Btrfs snapshot 是两套不同的回滚机制。
 
-## 9. 常见问题
+## 8. 常见问题
 
 ### hardware-config 不正确
 
@@ -226,7 +218,7 @@ sudo nix --experimental-features "nix-command flakes" run github:nix-community/d
 
 不支持休眠：没有 swap 分区，且 EAC 内核 `CONFIG_HIBERNATION` 未开启。用 `systemctl suspend` 挂起即可。
 
-## 10. 安装后的结构
+## 9. 安装后的结构
 
 ```text
 /etc/nixos/

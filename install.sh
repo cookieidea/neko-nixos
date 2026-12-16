@@ -24,9 +24,8 @@ if [[ ! "$TARGET_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]; then
     exit 1
 fi
 
-if [[ -n "$MNT" && ! -d "$MNT" ]]; then
-    echo "错误：挂载点 $MNT 不存在。请先分区并挂载到该目录。" >&2
-    exit 1
+if [[ -n "$MNT" ]]; then
+    mkdir -p "$MNT"
 fi
 
 check_nix
@@ -51,6 +50,17 @@ fi
 set_username "$TARGET_USER"
 
 if [[ -n "$MNT" ]]; then
+    # 全新安装：$MNT 未挂载 → 用 disko 分区、格式化、挂载（会清盘，先确认）。
+    if ! mountpoint -q "$MNT"; then
+        echo "==> $MNT 未挂载，将用 disko 分区、格式化并挂载（会清空 disk-config 里的整块盘）..."
+        read -r -p "继续？[y/N] " ans
+        if [[ "$ans" != [yY] ]]; then
+            echo "已取消。" >&2
+            exit 1
+        fi
+        nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+            --mode destroy,format,mount "$HERE/configuration/device/disk-config.nix"
+    fi
     bash "$HERE/scripts/bootstrap.sh" "$TARGET_USER" "$MNT" "$SRC" "$FLAKE_HOST"
 else
     bash "$HERE/scripts/update.sh" "$TARGET_USER" "$SRC" "$FLAKE_HOST"
