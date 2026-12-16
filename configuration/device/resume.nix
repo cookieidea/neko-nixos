@@ -22,5 +22,9 @@ in
     }
   ];
 
-  boot.resumeDevice = lib.mkIf (blockSwaps != [ ]) (builtins.head blockSwaps).device;
+  # cachyos-eac 内核没开 CONFIG_HIBERNATION（不能休眠）→ 不设 boot.resumeDevice，
+  # 否则 systemd-hibernate-resume.service 每次开机都失败。
+  boot.resumeDevice = lib.mkIf (
+    blockSwaps != [ ] && !config.cachyos-eac.enable
+  ) (builtins.head blockSwaps).device;
 }
