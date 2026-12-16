@@ -25,6 +25,7 @@
         neko-pkgs
         axolotl-launcher
         uu-remote-linux
+        disko
         ;
 
       system = "x86_64-linux";
@@ -103,6 +104,7 @@
             nix-cachyos-kernel.nixosModules.cachyos-eac
             nix-cachyos-kernel.nixosModules.epic-eac
             uu-remote-linux.nixosModules.default
+            disko.nixosModules.disko
           ];
         };
       };

@@ -45,7 +45,7 @@
       url = "git+https://gitcode.com/ryantm/agenix.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    axolotl-launcher.url = "git+https://github.com/Axolotl-Launcher/Axolotl?rev=0aeb46225378637e1b93ae1fb62ba24edab86163";
+    axolotl-launcher.url = "git+https://github.com/Axolotl-Launcher/Axolotl?rev=f456e3688ae4b5494d5669255959ce630b29d15f";
     bestclient = {
       url = "git+https://github.com/BestProjectTeam/BestClient";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,6 +56,10 @@
     };
     cooknixvim = {
       url = "git+https://github.com/Youthdreamer/CookNixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    disko = {
+      url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     fenix = {

@@ -27,17 +27,17 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797211031,
-        "narHash": "sha256-d8SILVWgAQ3rhu77n4Fiyp/tvEXv2AiLgpwjWZxBRWA=",
-        "ref": "HEAD",
-        "rev": "0aeb46225378637e1b93ae1fb62ba24edab86163",
-        "revCount": 9497,
+        "lastModified": 1796646856,
+        "narHash": "sha256-rAGIHh1i+PygjaERJOeByqAWLyUsKNAPV2eKwxxpmaY=",
+        "ref": "refs/heads/main",
+        "rev": "f456e3688ae4b5494d5669255959ce630b29d15f",
+        "revCount": 9480,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/Axolotl-Launcher/Axolotl"
       },
       "original": {
-        "rev": "0aeb46225378637e1b93ae1fb62ba24edab86163",
+        "rev": "f456e3688ae4b5494d5669255959ce630b29d15f",
         "type": "git",
         "url": "https://github.com/Axolotl-Launcher/Axolotl"
       }
@@ -148,6 +148,26 @@
       "original": {
         "type": "git",
         "url": "https://github.com/Youthdreamer/CookNixvim"
+      }
+    },
+    "disko": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797255597,
+        "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
+        "owner": "nix-community",
+        "repo": "disko",
+        "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "disko",
+        "type": "github"
       }
     },
     "fenix": {
@@ -947,6 +967,7 @@
         "bestclient": "bestclient",
         "bilihud": "bilihud",
         "cooknixvim": "cooknixvim",
+        "disko": "disko",
         "fenix": "fenix",
         "flake-file": "flake-file",
         "home-manager": "home-manager",

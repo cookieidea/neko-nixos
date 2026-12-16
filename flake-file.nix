@@ -125,6 +125,12 @@
         url = "github:nixpak/nixpak";
         inputs.nixpkgs.follows = "nixpkgs";
       };
+
+        # 声明式磁盘分区（重装用）：configuration/device/disk-config.nix。
+        disko = {
+          url = "github:nix-community/disko";
+          inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
   };
 }
