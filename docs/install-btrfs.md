@@ -1,6 +1,7 @@
-# Btrfs + GRUB/UEFI 安装
+# Btrfs + disko 安装
 
-本文针对本仓库的单机配置：UEFI + GPT、Btrfs、独立 swap、GRUB。
+本文针对本仓库的单机配置：UEFI + GPT、Btrfs、无 swap（zram）、systemd-boot。
+分区由 disko 声明：`configuration/device/disk-config.nix`。
 
 ## 适用范围
 
@@ -16,12 +17,12 @@ default user: cookie
 
 ## 分区
 
-推荐布局：
+`configuration/device/disk-config.nix`（disko）声明的布局：
 
-| 分区 | 文件系统 | 挂载/用途 |
-|---|---|---|
-| ESP | FAT32 | `/boot` |
-| 根分区 | Btrfs | `/` |
+| 分区 | 大小 | 文件系统 | 挂载/用途 |
+|---|---|---|---|
+| ESP | 1G | vfat | `/boot` |
+| 根分区 | 剩余 | Btrfs | `/` |
 
 Btrfs 子卷：
 
@@ -32,7 +33,9 @@ Btrfs 子卷：
 @snapshots  → /.snapshots
 ```
 
-当前自动 `resumeDevice` 逻辑仅支持一个直接块设备 swap；swapfile、多个 swap、LUKS/LVM 映射需要手动处理。
+挂载选项 `compress=zstd,noatime`。
+
+没有 swap 分区：内存 16 GiB + zram（`configuration/system/nix.nix` 的 `zramSwap`，7.7G）够用。
 
 ## 1. 启动安装介质
 
@@ -49,58 +52,37 @@ Wi-Fi 可使用：
 nmtui
 ```
 
-## 2. 创建文件系统
-
-以下仅为示例，执行前确认设备名。
+## 2. 克隆仓库
 
 ```bash
-cfdisk /dev/nvme0n1
-
-mkfs.fat -F32 -n BOOT /dev/nvme0n1p1
-mkfs.btrfs -f -L nixos /dev/nvme0n1p2
+cd /tmp
+git clone https://github.com/cookieidea/neko-nixos.git
+cd neko-nixos
 ```
 
-创建子卷：
+## 3. 分区并挂载（disko）
+
+**会清掉整块盘**（`--mode destroy,format,mount`）。
 
 ```bash
-mount /dev/nvme0n1p2 /mnt
-
-btrfs subvolume create /mnt/@
-btrfs subvolume create /mnt/@home
-btrfs subvolume create /mnt/@nix
-btrfs subvolume create /mnt/@snapshots
-
-umount /mnt
-```
-
-## 3. 挂载
-
-```bash
-mount -o subvol=@,compress=zstd,noatime /dev/nvme0n1p2 /mnt
-mkdir -p /mnt/{boot,home,nix,.snapshots}
-
-mount -o subvol=@home,compress=zstd,noatime /dev/nvme0n1p2 /mnt/home
-mount -o subvol=@nix,compress=zstd,noatime /dev/nvme0n1p2 /mnt/nix
-mount -o subvol=@snapshots,noatime /dev/nvme0n1p2 /mnt/.snapshots
-mount /dev/nvme0n1p1 /mnt/boot
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+  --mode destroy,format,mount ./configuration/device/disk-config.nix
 ```
 
 检查：
 
 ```bash
-findmnt /mnt
-findmnt /mnt/boot
-findmnt /mnt/home
-findmnt /mnt/nix
-findmnt /mnt/.snapshots
-swapon --show
+mount | grep /mnt
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
 ```
 
 ## 4. 生成硬件配置
 
 ```bash
-nixos-generate-config --root /mnt
+nixos-generate-config --no-filesystems --root /mnt
 ```
+
+`--no-filesystems`：fileSystems 由 disko 的 disk-config 提供，不要重复生成。
 
 生成：
 
@@ -108,7 +90,7 @@ nixos-generate-config --root /mnt
 /mnt/etc/nixos/hardware-configuration.nix
 ```
 
-该文件记录目标机的文件系统、swap 和硬件模块。
+该文件记录目标机的硬件模块（不再有 fileSystems / swapDevices）。
 
 **不要复制其他机器的 hardware configuration。**
 
@@ -121,10 +103,7 @@ nixos-generate-config --root /mnt
 ## 5. 安装仓库
 
 ```bash
-cd /tmp
-git clone https://github.com/cookieidea/neko-nixos.git
-cd neko-nixos
-
+cd /tmp/neko-nixos
 sudo bash install.sh cookie /mnt
 ```
 
@@ -163,7 +142,7 @@ uname -r
 findmnt /
 findmnt /home
 findmnt /nix
-swapon --show
+swapon --show    # 应该只有 /dev/zram0
 ```
 
 检查 generation：
@@ -193,23 +172,15 @@ SSH 只允许 public key authentication，并禁止 root 直接登录。
 
 ## 8. 休眠
 
-当前自动配置要求 `swapDevices` 中存在且仅存在一个直接块设备 swap。
+没有 swap 分区 → 不支持休眠；EAC 内核也没开 `CONFIG_HIBERNATION`（`/sys/power/state` 只有 `freeze mem`）。
 
-检查：
-
-```bash
-swapon --show
-cat /sys/power/resume
-cat /proc/cmdline
-```
-
-休眠：
+只支持挂起：
 
 ```bash
-systemctl hibernate
+systemctl suspend
 ```
 
-`boot.resumeDevice` 应对应实际保存休眠镜像的 swap 设备。swapfile 需要 offset；LUKS/LVM 等映射设备通常需要显式配置。
+内存压力由 zram 兜底（`configuration/system/nix.nix` 的 `zramSwap`）。
 
 ## 9. Snapper
 
@@ -236,7 +207,7 @@ NixOS generation 和 Btrfs snapshot 是两套不同的回滚机制。
 重新生成：
 
 ```bash
-nixos-generate-config --root /mnt
+nixos-generate-config --no-filesystems --root /mnt
 ```
 
 然后重新运行安装脚本。
@@ -253,21 +224,23 @@ nixos-generate-config --root /mnt
 findmnt /mnt
 findmnt /mnt/home
 findmnt /mnt/nix
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
 ```
 
-并检查生成的 hardware configuration 中 UUID 与 subvolume。
+disko 生成的标签是 `disk-main-root` 和 `disk-main-ESP`。
+
+### 重新分区
+
+```bash
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+  --mode destroy,format,mount ./configuration/device/disk-config.nix
+```
+
+会清掉整块盘（`destroy`）。
 
 ### 休眠失败
 
-检查：
-
-```bash
-swapon --show
-cat /sys/power/resume
-cat /proc/cmdline
-```
-
-确认 swap 足够、resume 设备正确且内核命令行包含对应配置。
+不支持休眠：没有 swap 分区，且 EAC 内核 `CONFIG_HIBERNATION` 未开启。用 `systemctl suspend` 挂起即可。
 
 ## 11. 安装后的结构
 
@@ -282,6 +255,7 @@ cat /proc/cmdline
 │   ├── modules.nix
 │   ├── device.nix
 │   └── device/
+│       ├── disk-config.nix
 │       └── hardware-config.nix
 ├── docs/
 └── secrets/
@@ -293,3 +267,4 @@ cat /proc/cmdline
 - https://wiki.nixos.org/wiki/Nixos-generate-config
 - https://wiki.nixos.org/wiki/Power_Management
 - https://wiki.nixos.org/wiki/SSH
+- https://github.com/nix-community/disko
