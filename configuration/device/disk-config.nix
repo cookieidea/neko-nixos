@@ -1,6 +1,6 @@
 # 重装用分区方案（disko）：ESP 1G + btrfs 全部（无 swap，靠 zram）。
 # 安装器里：nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
-#             --mode destroy,format,mount /tmp/disk-config.nix
+#             --mode destroy,format,mount ./configuration/device/disk-config.nix
 { ... }:
 
 {
@@ -28,15 +28,24 @@
             subvolumes = {
               "@" = {
                 mountpoint = "/";
-                mountOptions = [ "compress=zstd" "noatime" ];
+                mountOptions = [
+                  "compress=zstd"
+                  "noatime"
+                ];
               };
               "@home" = {
                 mountpoint = "/home";
-                mountOptions = [ "compress=zstd" "noatime" ];
+                mountOptions = [
+                  "compress=zstd"
+                  "noatime"
+                ];
               };
               "@nix" = {
                 mountpoint = "/nix";
-                mountOptions = [ "compress=zstd" "noatime" ];
+                mountOptions = [
+                  "compress=zstd"
+                  "noatime"
+                ];
               };
               "@snapshots" = {
                 mountpoint = "/.snapshots";

@@ -20,7 +20,10 @@ let
 in
 
 {
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   nix.settings.extra-substituters = [
     "https://mirror.nju.edu.cn/nix-channels/store"
@@ -38,7 +41,6 @@ in
   ];
 
   nix.settings.trusted-public-keys = pkgs.lib.mkAfter thirdPartyKeys;
-  nix.settings.extra-trusted-public-keys = thirdPartyKeys;
 
   nixpkgs.config = {
     allowUnfree = true;

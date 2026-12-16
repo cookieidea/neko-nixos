@@ -22,7 +22,7 @@ configuration/
 全新安装：
 
 ```bash
-nixos-generate-config --root /mnt
+nixos-generate-config --no-filesystems --root /mnt
 ```
 
 安装脚本会把目标机生成的硬件配置部署到：
@@ -35,19 +35,13 @@ configuration/device/hardware-config.nix
 
 ## flake
 
-`flake.nix` 统一管理：
+`flake.nix` 由 flake-file 从 `flake-file.nix` 生成（`nix run .#write-flake`），不要手改。
 
-- username
-- hostname
-- system
-- inputs
-- NixOS configuration
-- Home Manager
-- 自定义 packages
-- formatter
-- checks
+- inputs：`flake-file.nix`
+- username / hostname / system：`flake-module.nix`
+- NixOS configuration / Home Manager / 自定义 packages / formatter / checks：`flake-module.nix`
 
-安装脚本只修改 `username`。
+安装脚本只修改 `flake-module.nix` 的 `username`。
 
 ## 安装脚本
 

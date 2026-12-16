@@ -18,7 +18,7 @@
 # 2. Partition disks (manually or with disko)
 # 3. Mount filesystems to /mnt
 # 4. Generate hardware config
-nixos-generate-config --root /mnt
+nixos-generate-config --no-filesystems --root /mnt
 
 # 5. Edit /mnt/etc/nixos/configuration.nix
 # 6. Install
@@ -151,7 +151,7 @@ imports = [ disko.nixosModules.disko ./disko-config.nix ];
 
 ```bash
 # Generate (overwrites existing)
-nixos-generate-config --root /mnt
+nixos-generate-config --no-filesystems --root /mnt
 
 # Regenerate on existing system after hardware change
 sudo nixos-generate-config

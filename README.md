@@ -8,9 +8,9 @@
 |---|---|
 | 架构 | **x86_64-linux** |
 | 桌面 | **niri + Noctalia** |
-| 内核 | **CachyOS RT-BORE** |
+| 内核 | **CachyOS EAC** |
 | GPU | **AMD** |
-| 系统版本 | **NixOS 26.05** |
+| 系统版本 | **NixOS 27.05** |
 
 
 ### 目录
@@ -71,8 +71,7 @@ sudo nixos-rebuild switch --rollback
 
 | 文档 | 内容 |
 |---|---|
-| [安装教程](docs/install-btrfs.md) | NixOS ISO、Btrfs、swap、休眠、Snapper、安装 |
-| [双系统教程](docs/dual-boot.md) | Windows + NixOS 双系统 |
+| [安装教程](docs/install-btrfs.md) | NixOS ISO、disko、Btrfs、Snapper、安装 |
 | [快捷键](docs/keybindings.md) | niri 快捷键 |
 | [维护](docs/notes.md) | 维护约定和已知事项 |
 | [第三方许可证](THIRD-PARTY-NOTICES.md) | 第三方代码与许可证边界 |

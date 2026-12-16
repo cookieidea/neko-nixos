@@ -10,13 +10,6 @@
   boot.loader.systemd-boot = {
     enable = true;
     configurationLimit = 20;
-    # systemd-boot 没有 os-prober，Windows 手动加一条。
-    extraEntries = {
-      "windows.conf" = ''
-        title Windows Boot Manager
-        efi /EFI/Microsoft/Boot/bootmgfw.efi
-      '';
-    };
   };
 
   boot.supportedFilesystems = [ "btrfs" ];
