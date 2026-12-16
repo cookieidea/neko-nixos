@@ -597,9 +597,10 @@
         "type": "github"
       },
       "original": {
+        "owner": "xddxdd",
         "ref": "release",
-        "type": "git",
-        "url": "https://github.com/xddxdd/nix-cachyos-kernel"
+        "repo": "nix-cachyos-kernel",
+        "type": "github"
       }
     },
     "nix-darwin": {

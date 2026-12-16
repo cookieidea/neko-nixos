@@ -41,7 +41,7 @@
       };
 
       nix-cachyos-kernel = {
-        url = "git+https://github.com/xddxdd/nix-cachyos-kernel?ref=release";
+        url = "github:xddxdd/nix-cachyos-kernel/release";
       };
       noctalia = {
         url = "git+https://github.com/noctalia-dev/noctalia.git?ref=cachix";

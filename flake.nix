@@ -84,7 +84,7 @@
       url = "github:cookieidea/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-cachyos-kernel.url = "git+https://github.com/xddxdd/nix-cachyos-kernel?ref=release";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
