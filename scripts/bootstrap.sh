@@ -44,8 +44,16 @@ else
     echo "        $GEN_HW" >&2
     echo "        $GEN_HW_ALT" >&2
     echo "      请先在分区并挂载到 $MNT 后运行：" >&2
-    echo "        nixos-generate-config --root $MNT" >&2
-    echo "      （该命令生成 hardware-configuration.nix，含根分区挂载 / EFI / swap）" >&2
+    echo "        nixos-generate-config --no-filesystems --root $MNT" >&2
+    echo "      （fileSystems 由 disko 的 disk-config 提供，--no-filesystems 不要再生成）" >&2
+    exit 1
+fi
+
+# disko 的 disk-config 负责 fileSystems；生成的 hardware-config 里若还有 fileSystems 会冲突。
+if grep -q 'fileSystems' "$KEEP_HW"; then
+    echo "错误：hardware-configuration.nix 里含 fileSystems。" >&2
+    echo "      fileSystems 由 disko 的 disk-config 提供，请用 --no-filesystems 重新生成：" >&2
+    echo "        nixos-generate-config --no-filesystems --root $MNT" >&2
     exit 1
 fi
 
