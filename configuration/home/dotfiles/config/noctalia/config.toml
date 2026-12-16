@@ -1,6 +1,7 @@
 [audio]
 enable_overdrive = true
 enable_sounds = true
+enable_notification_sounds = true
 sound_volume = 1.0
 sound_theme = "freedesktop"
 
