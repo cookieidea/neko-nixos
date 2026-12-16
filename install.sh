@@ -32,7 +32,8 @@ check_nix
 prepare_source
 resolve_host
 
-CURRENT_USER_IN_SRC="$(sed -n 's/^ *username = "\([^"]*\)".*/\1/p' "$SRC/flake.nix" | head -1)"
+CURRENT_USER_IN_SRC="$(sed -n 's/^ *username = "\([^"]*\)".*/\1/p' "$SRC/flake-module.nix" 2>/dev/null | head -1)"
+[[ -n "$CURRENT_USER_IN_SRC" ]] || CURRENT_USER_IN_SRC="$(sed -n 's/^ *username = "\([^"]*\)".*/\1/p' "$SRC/flake.nix" | head -1)"
 
 if [[ "$SRC" == "$PWD" ]] && [[ -d "$SRC/.git" ]] && [[ "$TARGET_USER" != "$CURRENT_USER_IN_SRC" ]]; then
     if [[ "${ALLOW_INPLACE_USERNAME_CHANGE:-0}" == "1" ]]; then

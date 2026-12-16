@@ -41,10 +41,11 @@ prepare_source() {
     cd "$SRC" || { echo "错误：无法进入 $SRC。" >&2; exit 1; }
 }
 
-# 从 flake.nix 读取 hostname。
+# 从 flake 配置读取 hostname（flake-file 生成后 hostname 在 flake-module.nix）。
 resolve_host() {
     if [[ -z "${FLAKE_HOST:-}" ]]; then
-        FLAKE_HOST="$(sed -n 's/^ *hostname *= *"\([^"]*\)".*/\1/p' "$SRC/flake.nix" 2>/dev/null | head -1)"
+        FLAKE_HOST="$(sed -n 's/^ *hostname *= *"\([^"]*\)".*/\1/p' "$SRC/flake-module.nix" 2>/dev/null | head -1)"
+        [[ -n "$FLAKE_HOST" ]] || FLAKE_HOST="$(sed -n 's/^ *hostname *= *"\([^"]*\)".*/\1/p' "$SRC/flake.nix" 2>/dev/null | head -1)"
         if [[ -z "$FLAKE_HOST" ]]; then
             echo "错误：无法从 $SRC/flake.nix 读取 hostname。" >&2
             exit 1
@@ -53,13 +54,15 @@ resolve_host() {
     fi
 }
 
-# 只修改 flake.nix 的 username。
+# 只修改 flake 配置的 username（flake-file 生成后在 flake-module.nix）。
 set_username() {
     local target="$1"
-    local current new
-    current="$(sed -n 's/^ *username = "\([^"]*\)";.*/\1/p' "$SRC/flake.nix" | head -1)"
+    local file current new
+    file="$SRC/flake-module.nix"
+    [[ -f "$file" ]] || file="$SRC/flake.nix"
+    current="$(sed -n 's/^ *username = "\([^"]*\)";.*/\1/p' "$file" | head -1)"
     if [[ -z "$current" ]]; then
-        echo "错误：在 $SRC/flake.nix 中找不到 username 定义，无法设置用户名。" >&2
+        echo "错误：在 $file 中找不到 username 定义，无法设置用户名。" >&2
         exit 1
     fi
     if [[ "$target" == "$current" ]]; then
@@ -67,10 +70,10 @@ set_username() {
         return 0
     fi
     echo "==> 设置用户名：$current → $target ..."
-    sed -i -E "s|^( *username = )\"$current\";|\1\"$target\";|" "$SRC/flake.nix"
-    new="$(sed -n 's/^ *username = "\([^"]*\)";.*/\1/p' "$SRC/flake.nix" | head -1)"
+    sed -i -E "s|^( *username = )\"$current\";|\1\"$target\";|" "$file"
+    new="$(sed -n 's/^ *username = "\([^"]*\)";.*/\1/p' "$file" | head -1)"
     if [[ "$new" != "$target" ]]; then
-        echo "错误：用户名替换失败（flake.nix 中仍为 $new），请手工检查。" >&2
+        echo "错误：用户名替换失败（$file 中仍为 $new），请手工检查。" >&2
         exit 1
     fi
 }
