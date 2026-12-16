@@ -76,13 +76,15 @@ mount | grep /mnt
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
 ```
 
-## 4. 生成硬件配置
+## 4. 硬件配置
+
+`install.sh` 找不到 `hardware-configuration.nix` 时会**自动**运行：
 
 ```bash
 nixos-generate-config --no-filesystems --root /mnt
 ```
 
-`--no-filesystems`：fileSystems 由 disko 的 disk-config 提供，不要重复生成。
+`--no-filesystems`：fileSystems 由 disko 的 disk-config 提供，不要重复生成。也可手动先跑。
 
 生成：
 

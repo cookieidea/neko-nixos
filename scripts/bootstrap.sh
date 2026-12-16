@@ -39,14 +39,19 @@ elif [[ -f "$GEN_HW_ALT" ]]; then
     cp -a "$GEN_HW_ALT" "$KEEP_HW"
     echo "      ✓ 保留目标机已有的 hardware-config.nix"
 else
-    echo "错误：未找到目标机的硬件配置，已中止（未写入 $DEST）。" >&2
-    echo "      期望其一：" >&2
-    echo "        $GEN_HW" >&2
-    echo "        $GEN_HW_ALT" >&2
-    echo "      请先在分区并挂载到 $MNT 后运行：" >&2
-    echo "        nixos-generate-config --no-filesystems --root $MNT" >&2
-    echo "      （fileSystems 由 disko 的 disk-config 提供，--no-filesystems 不要再生成）" >&2
-    exit 1
+    echo "==> 未找到 hardware-configuration.nix，自动生成（nixos-generate-config --no-filesystems --root $MNT）..."
+    if ! nixos-generate-config --no-filesystems --root "$MNT"; then
+        echo "错误：nixos-generate-config 失败（$MNT 挂载好了吗？）。" >&2
+        exit 1
+    fi
+    if [[ -f "$GEN_HW" ]]; then
+        KEEP_HW="$(mktemp)"
+        cp -a "$GEN_HW" "$KEEP_HW"
+        echo "      ✓ 自动生成 hardware-configuration.nix"
+    else
+        echo "错误：nixos-generate-config 没有生成 $GEN_HW。" >&2
+        exit 1
+    fi
 fi
 
 # disko 的 disk-config 负责 fileSystems；生成的 hardware-config 里若还有 fileSystems 会冲突。
