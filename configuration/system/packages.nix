@@ -41,7 +41,6 @@
     radeontop # AMD 占用监控
 
     # 基础命令行工具（跨用户共享）。
-    git
     tmux # scratchpad
     ripgrep
     tree
