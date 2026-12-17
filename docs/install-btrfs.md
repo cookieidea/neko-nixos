@@ -1,6 +1,6 @@
 # Btrfs + disko 安装
 
-本文针对本仓库的单机配置：UEFI + GPT、Btrfs、无 swap（zram）、systemd-boot。
+本文针对本仓库的单机配置：UEFI + GPT、LUKS + Btrfs、无 swap（zram）、systemd-boot。
 分区由 disko 声明：`configuration/device/disk-config.nix`。
 
 ## 适用范围
@@ -22,7 +22,7 @@ default user: cookie
 | 分区 | 大小 | 文件系统 | 挂载/用途 |
 |---|---|---|---|
 | ESP | 1G | vfat | `/boot` |
-| 根分区 | 剩余 | Btrfs | `/` |
+| 根分区 | 剩余 | LUKS → Btrfs | `/` |
 
 Btrfs 子卷：
 
@@ -34,6 +34,18 @@ Btrfs 子卷：
 ```
 
 挂载选项 `compress=zstd,noatime`。
+
+根分区是 LUKS（映射名 `cryptroot`）里套 Btrfs：`allowDiscards = true`、`crypttabExtraOpts = [ "tpm2-device=auto" ]`，
+配 `boot.initrd.systemd.tpm2.enable` + `security.tpm2.enable`。
+
+安装时 disko 会让你设 LUKS passphrase；第一次启动 initrd 仍要输密码，
+进系统后把 TPM2 注册进 LUKS keyslot，之后开机自动解锁：
+
+```bash
+sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-partlabel/disk-main-root
+```
+
+PCR 可改：`--tpm2-pcrs=7` 只绑 Secure Boot 状态，`0` 是固件。
 
 没有 swap 分区：内存 16 GiB + zram（`configuration/system/nix.nix` 的 `zramSwap`，7.7G）够用。
 
