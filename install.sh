@@ -53,7 +53,7 @@ set_username "$TARGET_USER"
 if [[ -n "$MNT" ]]; then
     # 全新安装：$MNT 未挂载 → 用 disko 分区、格式化、挂载（会清盘，先确认）。
     if ! mountpoint -q "$MNT"; then
-        echo "==> $MNT 未挂载，将用 disko 分区、格式化并挂载（会清空 disk-config 里的整块盘）..."
+        echo "==> $MNT 未挂载，将用 disko 分区、格式化并挂载（会清空 disk-config 里的整块盘；LUKS 会要你设 passphrase）..."
         read -r -p "继续？[y/N] " ans
         if [[ "$ans" != [yY] ]]; then
             echo "已取消。" >&2

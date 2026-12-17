@@ -88,4 +88,6 @@ fi
 
 echo ""
 echo "==> 安装完成！重启即可进入 Noctalia Greeter → niri + Noctalia。"
+echo "    首次启动会要求 LUKS 密码（cryptroot）；进系统后注册 TPM2 自动解锁："
+echo "      sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-partlabel/disk-main-root"
 print_astral_hint
