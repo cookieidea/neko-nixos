@@ -1,9 +1,18 @@
 # Home Manager 程序配置。
-{ pkgs, username, nix-vscode-extensions, ... }:
+{
+  pkgs,
+  username,
+  nix-vscode-extensions,
+  ...
+}:
 
 {
   programs = {
-    axolotl-launcher.enable = true;
+    axolotl-launcher = {
+      enable = true;
+      # waylandcraft 等模组 dlopen libxkbcommon（zulu java wrapper 的 LD_LIBRARY_PATH 没带）。
+      launchEnv.LD_LIBRARY_PATH = "${pkgs.libxkbcommon}/lib:${pkgs.pipewire.jack}/lib";
+    };
 
     git = {
       enable = true;
@@ -23,8 +32,14 @@
     fish = {
       enable = true;
       plugins = [
-        { name = "autopair"; src = pkgs.fishPlugins.autopair.src; }
-        { name = "fzf-fish"; src = pkgs.fishPlugins.fzf-fish.src; }
+        {
+          name = "autopair";
+          src = pkgs.fishPlugins.autopair.src;
+        }
+        {
+          name = "fzf-fish";
+          src = pkgs.fishPlugins.fzf-fish.src;
+        }
       ];
     };
 
@@ -32,10 +47,9 @@
     noctalia = {
       enable = true;
       systemd.enable = false;
-      settings = builtins.replaceStrings
-        [ "__NEKO_HOME__" ]
-        [ "/home/${username}" ]
-        (builtins.readFile ./dotfiles/config/noctalia/config.toml);
+      settings = builtins.replaceStrings [ "__NEKO_HOME__" ] [ "/home/${username}" ] (
+        builtins.readFile ./dotfiles/config/noctalia/config.toml
+      );
     };
 
     # Discord（Vencord/Equicord）的声明式封装。
@@ -61,8 +75,7 @@
     vscodium = {
       enable = true;
       profiles.default.extensions =
-        with nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
-        [
+        with nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace; [
           # 简体中文语言包。
           ms-ceintl.vscode-language-pack-zh-hans
         ];
