@@ -1,5 +1,12 @@
 # 桌面会话、登录界面、门户和字体。
-{ pkgs, lib, username, noctalia-greeter, selfPackages, ... }:
+{
+  pkgs,
+  lib,
+  username,
+  noctalia-greeter,
+  selfPackages,
+  ...
+}:
 
 let
   packages = noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system};
@@ -30,26 +37,31 @@ in
   # 一次启动能到数百万行。写 services.greetd.settings，greeter 自己的
   # greeter.toml 没有 command 字段。
   services.greetd.settings.default_session.command = lib.mkForce (
-    "env WLR_DRM_NO_MODIFIERS=1 ${packages.default}/bin/noctalia-greeter-session"
-    + " -- --session niri"
+    "env WLR_DRM_NO_MODIFIERS=1 ${packages.default}/bin/noctalia-greeter-session" + " -- --session niri"
   );
   # niri。
   programs.niri.enable = true;
+
+  # GPU Screen Recorder（ShadowPlay 式 GPU 录屏）。
+  programs.gpu-screen-recorder = {
+    enable = true;
+    ui.enable = true;
+  };
   programs.nautilus-open-any-terminal = {
     enable = true;
     terminal = "kitty";
   };
   # AccountsService 登录头像。
   system.activationScripts.noctaliaGreeterAvatar = lib.stringAfter [ "users" ] ''
-    mkdir -p /var/lib/AccountsService/icons
-    cp -f ${../home/dotfiles/avatar.png} /var/lib/AccountsService/icons/${username}
-    chmod 0644 /var/lib/AccountsService/icons/${username}
-    chown ${username}:${username} /var/lib/AccountsService/icons/${username} 2>/dev/null || true
-    cat > /var/lib/AccountsService/users/${username} <<'EOF'
-[User]
-SystemAccount=false
-Icon=/var/lib/AccountsService/icons/${username}
-EOF
+        mkdir -p /var/lib/AccountsService/icons
+        cp -f ${../home/dotfiles/avatar.png} /var/lib/AccountsService/icons/${username}
+        chmod 0644 /var/lib/AccountsService/icons/${username}
+        chown ${username}:${username} /var/lib/AccountsService/icons/${username} 2>/dev/null || true
+        cat > /var/lib/AccountsService/users/${username} <<'EOF'
+    [User]
+    SystemAccount=false
+    Icon=/var/lib/AccountsService/icons/${username}
+    EOF
   '';
 
   # XDG desktop portal。
@@ -58,7 +70,7 @@ EOF
     xdg-desktop-portal-gnome
     xdg-desktop-portal-gtk
   ];
-  programs.dconf.enable = true;   # home-manager gtk 模块依赖
+  programs.dconf.enable = true; # home-manager gtk 模块依赖
 
   # 注册 AppImage 的 binfmt_misc 支持。
   programs.appimage = {
@@ -66,14 +78,16 @@ EOF
     binfmt = true;
   };
 
-
-  fonts.packages = with pkgs; [
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-    sarasa-gothic
-    jetbrains-mono
-    nerd-fonts.jetbrains-mono
-  ] ++ [ selfPackages.harmonyos-sans-sc ];
+  fonts.packages =
+    with pkgs;
+    [
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
+      sarasa-gothic
+      jetbrains-mono
+      nerd-fonts.jetbrains-mono
+    ]
+    ++ [ selfPackages.harmonyos-sans-sc ];
 
   fonts.fontconfig = {
     defaultFonts = {
