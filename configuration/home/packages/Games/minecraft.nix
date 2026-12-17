@@ -1,4 +1,10 @@
-{ pkgs, bestclient, selfPackages, hmLib, ... }:
+{
+  pkgs,
+  bestclient,
+  selfPackages,
+  hmLib,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
@@ -6,7 +12,6 @@
     hmLib.lunarclientWayland
     bestclient.packages.${pkgs.stdenv.hostPlatform.system}.default
 
-    selfPackages.bedrockboot
     selfPackages.purevox
   ];
 }

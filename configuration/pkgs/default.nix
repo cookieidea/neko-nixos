@@ -19,7 +19,6 @@ let
     purevox = pkgs.purevox;
 
     # 游戏。
-    bedrockboot = pkgs.bedrockboot;
     deadlock-mod-manager = pkgs.deadlock-mod-manager;
     we-proton-bin = pkgs.we-proton-bin;
 
