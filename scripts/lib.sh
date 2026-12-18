@@ -15,7 +15,7 @@ export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}$BOOTSTRAP_NIX_CONFIG"
 # 将终端输出同时保存到日志；失败时给出明确状态、错误位置和日志路径。
 setup_logging() {
     local name="${1:-run}"
-    LOG_FILE="${TMPDIR:-/tmp}/neko-nixos-${name}-$(date +%Y%m%d-%H%M%S)-$.log"
+    LOG_FILE="${TMPDIR:-/tmp}/neko-nixos-${name}-$(date +%Y%m%d-%H%M%S)-${BASHPID}.log"
     export LOG_FILE
     exec > >(tee -a "$LOG_FILE") 2>&1
     echo "============================================================"
