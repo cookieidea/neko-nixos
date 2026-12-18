@@ -7,6 +7,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$HERE/.." && pwd)"
 # shellcheck source=lib.sh
 source "$HERE/lib.sh"
+setup_logging "update"
 
 TARGET_USER="${1:-}"
 SRC="${2:-$REPO_ROOT}"    # 配置源码目录（由 install.sh 的 prepare_source 得到）
