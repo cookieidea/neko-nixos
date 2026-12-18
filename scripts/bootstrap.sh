@@ -7,6 +7,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$HERE/.." && pwd)"
 # shellcheck source=lib.sh
 source "$HERE/lib.sh"
+setup_logging "bootstrap"
 
 TARGET_USER="${1:-}"
 MNT="${2:-}"
