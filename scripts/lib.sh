@@ -12,6 +12,43 @@ extra-substituters = https://mirrors.ustc.edu.cn/nix-channels/store https://mirr
 extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= noctalia.cachix.org-1:pCOR47nnMeo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= nekobox.cachix.org-1:bRpp0vZK2Uq/vnydXC+uuOmFJW3W6fN4PI5PDy4iD+s= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= cook-nixvim.cachix.org-1:LjCZ3VSYrcwTQxHpd834EIswdkfHoSd/EsKUYLRruF4= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs='
 export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}$BOOTSTRAP_NIX_CONFIG"
 
+# 将终端输出同时保存到日志；失败时给出明确状态、错误位置和日志路径。
+setup_logging() {
+    local name="${1:-run}"
+    LOG_FILE="${TMPDIR:-/tmp}/neko-nixos-${name}-$(date +%Y%m%d-%H%M%S)-$.log"
+    export LOG_FILE
+    exec > >(tee -a "$LOG_FILE") 2>&1
+    echo "============================================================"
+    echo "Neko NixOS ${name} started: $(date '+%F %T %Z')"
+    echo "Log file: $LOG_FILE"
+    echo "============================================================"
+    trap 'on_script_error "$?" "$LINENO" "$BASH_COMMAND"' ERR
+    trap 'on_script_exit "$?"' EXIT
+}
+
+on_script_error() {
+    local status="$1" line="$2" command="$3"
+    trap - ERR
+    echo "" >&2
+    echo "[FAIL] 命令执行失败（退出码：$status）" >&2
+    echo "       行号：$line" >&2
+    echo "       命令：$command" >&2
+    echo "       日志：${LOG_FILE:-未生成}" >&2
+    return "$status"
+}
+
+on_script_exit() {
+    local status="$1"
+    if (( status != 0 )); then
+        echo "" >&2
+        echo "============================================================" >&2
+        echo "[FAILED] Neko NixOS 脚本失败，退出码：$status" >&2
+        echo "请将以下日志提供给维护者：" >&2
+        echo "  ${LOG_FILE:-未生成}" >&2
+        echo "============================================================" >&2
+    fi
+}
+
 require_root() {
     if [[ $EUID -ne 0 ]]; then
         echo "错误：请使用 root 运行（例如 sudo -E bash install.sh ...）。" >&2
