@@ -33,7 +33,7 @@ Btrfs 子卷：
 @snapshots  → /.snapshots
 ```
 
-挂载选项 `compress=zstd,noatime`。
+`@`、`@home`、`@nix` 使用 `compress=zstd,noatime`；`@snapshots` 只用 `noatime`。
 
 根分区是 LUKS（映射名 `cryptroot`）里套 Btrfs：`allowDiscards = true`、`crypttabExtraOpts = [ "tpm2-device=auto" ]`，
 配 `boot.initrd.systemd.tpm2.enable` + `security.tpm2.enable`。
@@ -47,7 +47,7 @@ sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-partlab
 
 PCR 可改：`--tpm2-pcrs=7` 只绑 Secure Boot 状态，`0` 是固件。
 
-没有 swap 分区：内存 16 GiB + zram（`configuration/system/nix.nix` 的 `zramSwap`，7.7G）够用。
+没有 swap 分区：内存压力由 zram 兜底（`configuration/system/nix.nix` 的 `zramSwap`，按 `memoryPercent = 50` 分配）。
 
 ## 1. 启动安装介质
 
@@ -158,6 +158,23 @@ passwd <用户名>
 
 SSH 只允许 public key authentication，并禁止 root 直接登录。
 
+### agenix 私钥（`/etc/age/key`）
+
+仓库里只有加密后的 `secrets/*.age`，解密身份是目标机的 `/etc/age/key`（root:root 0600，不入 git，重装前需自行备份）。全新安装时要从备份恢复，否则 agenix 无法解密 `mark-shot-sensitive`，mark-shot 的密钥注入会被跳过（Home Manager activation 会输出警告）：
+
+```bash
+sudo install -d -m 0755 /etc/age
+sudo install -m 0600 -o root -g root /path/to/backup/age.key /etc/age/key
+```
+
+恢复后重启，或重新执行 `nixos-rebuild switch` 让 agenix 的 activation 重新解密（本配置未启用 sysusers，agenix 走 NixOS activation script，而不是常驻 systemd 服务）。检查 secret 已生成：
+
+```bash
+sudo ls -l /run/agenix/mark-shot-sensitive   # 属主应为 cookie，权限 0400
+```
+
+对应公钥记录在 `secrets/secrets.nix`。
+
 ## 6. 休眠
 
 没有 swap 分区 → 不支持休眠；EAC 内核也没开 `CONFIG_HIBERNATION`（`/sys/power/state` 只有 `freeze mem`）。
@@ -236,7 +253,10 @@ sudo nix --experimental-features "nix-command flakes" run github:nix-community/d
 /etc/nixos/
 ├── flake.nix
 ├── flake.lock
+├── flake-file.nix
+├── flake-module.nix
 ├── install.sh
+├── scripts/
 ├── configuration/
 │   ├── system.nix
 │   ├── home.nix

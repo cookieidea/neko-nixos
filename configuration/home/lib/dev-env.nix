@@ -6,7 +6,7 @@
   # Python / VapourSynth 的专用路径改由对应程序 wrapper 注入，避免污染整个 session。
   devEnv = {
     JAVA_HOME = "${pkgs.zulu25}";
-    CARGO_HOME = "$HOME/.cargo";
+    CARGO_HOME = "/home/${username}/.cargo";
   };
 
   devBinPath = [ "$HOME/.cargo/bin" "$HOME/.npm-global/bin" ];

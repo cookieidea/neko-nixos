@@ -3,9 +3,9 @@ name: neko-nixos-recipes
 description: cookieidea/neko-nixos 主机 ATRI 的实战经验库。Use when working on the neko-nixos flake, packaging self-built packages, fixing NixOS runtime library issues (nix-ld, FHS, SDL/Wayland, java), configuring binary caches/substituters, mirrors, flatpak, agenix secrets, or debugging nixos-rebuild failures on this machine.
 ---
 
-# neko-nixos 实战经验（ATRI / NixOS 26.05）
+# neko-nixos 实战经验（ATRI / NixOS 27.05）
 
-本机上下文：flake 在 `/etc/nixos`（root 所有，改动需 sudo；`home.nix`/`flake.nix`/`configuration.nix` 不可直接编辑——先 cp 到 /tmp 改完 parse 校验再 sudo cp 回）。用户 `cookie`。niri + Noctalia 桌面，AMD RX 6750 GRE 10GB，双系统 GRUB。
+本机上下文：flake 在 `/etc/nixos`（root 所有，改动需 sudo；`home.nix`/`flake.nix`/`configuration.nix` 不可直接编辑——先 cp 到 /tmp 改完 parse 校验再 sudo cp 回）。用户 `cookie`。niri + Noctalia 桌面，AMD RX 6750 GRE 10GB，UEFI + systemd-boot。
 
 ## 构建/部署铁律
 
@@ -16,7 +16,7 @@ description: cookieidea/neko-nixos 主机 ATRI 的实战经验库。Use when wor
 
 ## 镜像/缓存（国内环境）
 
-- nixpkgs 源：`git+https://mirrors.nju.edu.cn/git/nixpkgs.git?ref=nixos-26.05&shallow=1`；home-manager：GitCode
+- nixpkgs 源：`git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1`；home-manager：GitCode
 - substituters：USTC 优先 + TUNA（TUNA 的 `nix-cache-info` 常年 403，warning 无害）+ nekobox.cachix.org（自建）
 - cachix 推送：`cachix push nekobox <store-path>`；nixpkgs 标准包（如 zulu JDK）官方缓存已有，**不要重复推**
 - pkgs.fetchgit 优于 builtins.fetchGit：固定输出且不在求值期联网；相比 GitHub codeload tarball，git commit 寻址更稳定

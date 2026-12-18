@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # 全新安装：把配置部署到挂载点并执行 nixos-install。
-# 由 install.sh 调用；也可单独用：bash scripts/bootstrap.sh <用户名> <挂载点>
+# 由 install.sh 调用；也可单独用：bash scripts/bootstrap.sh <用户名> <挂载点> [源码目录] [host]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$HERE/.." && pwd)"
 # shellcheck source=lib.sh
 source "$HERE/lib.sh"
 
 TARGET_USER="${1:-}"
 MNT="${2:-}"
-SRC="${3:-$PWD}"          # 配置源码目录（由 install.sh 的 prepare_source 得到）
+SRC="${3:-$REPO_ROOT}"    # 配置源码目录（由 install.sh 的 prepare_source 得到）
 FLAKE_HOST="${4:-}"       # nixosConfigurations 的名字（由 resolve_host 得到）
 
 if [[ -z "$TARGET_USER" || -z "$MNT" ]]; then
@@ -17,11 +18,11 @@ if [[ -z "$TARGET_USER" || -z "$MNT" ]]; then
     exit 1
 fi
 if [[ -z "$FLAKE_HOST" ]]; then
-    echo "错误：未指定 FLAKE_HOST。" >&2
-    exit 1
+    resolve_host
 fi
 
 require_root
+set_username "$TARGET_USER"
 DEST="$MNT/etc/nixos"
 
 # 硬件配置检查通过后才创建目标目录 —— 避免留下半安装状态。
@@ -55,7 +56,8 @@ else
 fi
 
 # disko 的 disk-config 负责 fileSystems；生成的 hardware-config 里若还有 fileSystems 会冲突。
-if grep -q 'fileSystems' "$KEEP_HW"; then
+# 只匹配实际赋值（忽略注释里的说明文字），支持 `fileSystems = {` / `fileSystems."/" =`。
+if grep -Eq '^[[:space:]]*fileSystems([[:space:].=]|\{)' "$KEEP_HW"; then
     echo "错误：hardware-configuration.nix 里含 fileSystems。" >&2
     echo "      fileSystems 由 disko 的 disk-config 提供，请用 --no-filesystems 重新生成：" >&2
     echo "        nixos-generate-config --no-filesystems --root $MNT" >&2

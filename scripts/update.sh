@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # 已安装系统的更新：staging 校验 → dry-build → 原子替换 → switch（失败回滚）。
-# 由 install.sh 调用；也可单独用：bash scripts/update.sh <用户名>
+# 由 install.sh 调用；也可单独用：bash scripts/update.sh <用户名> [源码目录] [host]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$HERE/.." && pwd)"
 # shellcheck source=lib.sh
 source "$HERE/lib.sh"
 
 TARGET_USER="${1:-}"
-SRC="${2:-$PWD}"          # 配置源码目录（由 install.sh 的 prepare_source 得到）
+SRC="${2:-$REPO_ROOT}"    # 配置源码目录（由 install.sh 的 prepare_source 得到）
 FLAKE_HOST="${3:-}"       # nixosConfigurations 的名字（由 resolve_host 得到）
 
 if [[ -z "$TARGET_USER" ]]; then
@@ -16,8 +17,7 @@ if [[ -z "$TARGET_USER" ]]; then
     exit 1
 fi
 if [[ -z "$FLAKE_HOST" ]]; then
-    echo "错误：未指定 FLAKE_HOST。" >&2
-    exit 1
+    resolve_host
 fi
 
 require_root

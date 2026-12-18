@@ -35,19 +35,7 @@
       copy_seed "${hmLib.seedNoctaliaConfig}" "$NOCT_DIR/config.toml" 644
     fi
 
-    copy_seed "${hmLib.seedStarship}" "$HOME/.config/starship.toml"
     copy_seed "${hmLib.seedMangoHud}" "$HOME/.config/MangoHud/MangoHud.conf" 644
-  '';
-
-  home.activation.wallpaperRealFiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    WP="$HOME/Pictures/Wallpapers"
-    for dest in "$WP/video/hatsune-miku.mp4" "$HOME/Videos/wallpaper/hatsune-miku.mp4"; do
-      if [ -L "$dest" ] || [ ! -e "$dest" ]; then
-        $DRY_RUN_CMD mkdir -p "$(dirname "$dest")"
-        $DRY_RUN_CMD rm -f "$dest"
-        $DRY_RUN_CMD cp -f "${hmLib.seedWallpaperVideo}" "$dest"
-      fi
-    done
   '';
 
   # mark-shot helper 和 secret 注入。
@@ -70,6 +58,8 @@
 
     if [ -f "$SECRET" ] && [ -f "$CFG" ]; then
       $DRY_RUN_CMD ${pkgs.python3}/bin/python3 ${../dotfiles/config/mark-shot/inject-secrets.py} "$CFG"
+    elif [ -f "$CFG" ]; then
+      echo "markShotSetup: 警告：$SECRET 不存在（检查 /etc/age/key 与 agenix 服务），mark-shot 密钥未注入。" >&2
     fi
   '';
 }

@@ -10,6 +10,6 @@ AI agent skills（opencode / Claude Code 通用格式）。安装：（opencode 
 ## 保留
 
 - **nixos-managing** — NixOS 管理通用参考。https://github.com/michalzubkowicz/nixos-management-skill
-- **neko-nixos-recipes** — 本机（ATRI / NixOS 26.05）实战经验
+- **neko-nixos-recipes** — 本机（ATRI / NixOS 27.05）实战经验
 - **cookie-profile** — 用户偏好与协作方式画像
 - **material-3** — Material 3 设计规范。https://github.com/hamen/material-3-skill

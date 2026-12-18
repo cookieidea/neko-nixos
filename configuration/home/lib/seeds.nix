@@ -11,9 +11,7 @@
       [ "__NEKO_HOME__" ]
       [ "/home/${username}" ]
       (builtins.readFile ./../dotfiles/config/noctalia/config.toml));
-  seedStarship       = "${./../dotfiles/config/starship.toml}";
   seedMangoHud       = "${./../dotfiles/config/MangoHud/MangoHud.conf}";
-  seedWallpaperVideo = "${./../dotfiles/Pictures/Wallpapers/video/hatsune-miku.mp4}";
   # mark-shot 的配置含密钥，由 activation 注入，因此必须是可写副本。
   seedMarkShotConfig = pkgs.writeText "mark-shot-config.json" (builtins.toJSON {
     upload = {

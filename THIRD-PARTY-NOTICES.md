@@ -5,8 +5,7 @@
 - 上游：https://github.com/ech678/NyxNiri
 - 本仓库中来源于 NyxNiri 的移植/衍生内容，继续遵循上游 **GNU GPL v3 (GPL-3.0)**。
 - 相关内容包括：
-  - `configuration/pkgs/desktop/nyxniri-scratch-menu/`
-  - `configuration/home/dotfiles/config/niri/` 中来自 NyxNiri 的配置与脚本
+  - `configuration/home/dotfiles/config/niri/` 中来自 NyxNiri 的配置与脚本（其中 `nyxniri-scratch-menu` 包已迁至 `cookieidea/nur-packages`，经 `neko-pkgs` flake input 引入）
   - `configuration/home/dotfiles/config/fish/conf.d/ATRI.fish` 中明确标注源自 NyxNiri 的部分
   - 其他文件如保留 NyxNiri 原始版权/许可证声明，应以文件自身声明为准。
 - 上游完整许可证文本：见 https://github.com/ech678/NyxNiri 的 `LICENSE` 文件。
@@ -22,6 +21,15 @@
 - 本仓库未随附其许可证副本（上游的 `LICENSE.LGPL` 未一并纳入）；
   完整文本见 https://github.com/tomasklaen/uosc 或
   https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+
+### uosc_danmaku
+
+- 上游：https://github.com/Tony15246/uosc_danmaku
+- 本仓库路径：`configuration/home/dotfiles/mpv/scripts/uosc_danmaku/`
+- 许可证：以上游仓库声明为准。
+- `script-opts/uosc_danmaku.conf` 中的 `tmdb_api_key` 来自上游
+  `modules/options.lua` 的默认值（base64 编码），是插件自带的公开 TMDB
+  key，用于非动画条目的中文信息查询，不是本仓库的私有凭据。
 
 ### Anime4K
 
