@@ -6,7 +6,8 @@ BRANCH="${BRANCH:-main}"
 
 # 引导阶段显式追加缓存，避免 live environment 尚未应用系统 nix.nix 时退回纯本地构建。
 # 正式系统的缓存仍由 configuration/system/nix.nix 管理。
-BOOTSTRAP_NIX_CONFIG='extra-experimental-features = nix-command flakes
+BOOTSTRAP_NIX_CONFIG='accept-flake-config = true
+extra-experimental-features = nix-command flakes
 extra-substituters = https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://attic.xuyh0120.win/lantian https://noctalia.cachix.org https://nekobox.cachix.org https://cache.numtide.com https://cook-nixvim.cachix.org https://nix-community.cachix.org
 extra-trusted-public-keys = lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc= lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= noctalia.cachix.org-1:pCOR47nnMeo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= nekobox.cachix.org-1:bRpp0vZK2Uq/vnydXC+uuOmFJW3W6fN4PI5PDy4iD+s= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= cook-nixvim.cachix.org-1:LjCZ3VSYrcwTQxHpd834EIswdkfHoSd/EsKUYLRruF4= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs='
 export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}$BOOTSTRAP_NIX_CONFIG"
@@ -86,7 +87,7 @@ prebuild_packages() {
     log_dir="$(mktemp -d "${TMPDIR:-/tmp}/neko-nixos-build.XXXXXX")"
 
     echo "==> 预构建系统闭包（$target 的 nixosConfigurations.${FLAKE_HOST}）..."
-    if nix build "$target#nixosConfigurations.${FLAKE_HOST}.config.system.build.toplevel" \
+    if nix build --accept-flake-config "$target#nixosConfigurations.${FLAKE_HOST}.config.system.build.toplevel" \
          --no-link 2>"$log_dir/toplevel.log"; then
         echo "      ✓ 系统闭包构建完成"
         rm -rf "$log_dir"
@@ -98,16 +99,16 @@ prebuild_packages() {
     echo "      正在逐个尝试自定义包以定位问题 ..." >&2
 
     local system pkgs=()
-    if system="$(nix eval --raw --impure --expr \
+    if system="$(nix eval --accept-flake-config --raw --impure --expr \
           "(builtins.getFlake \"$target\").nixosConfigurations.\"$FLAKE_HOST\".pkgs.stdenv.hostPlatform.system" \
           2>/dev/null)" && [[ -n "$system" ]]; then
-        mapfile -t pkgs < <(nix eval --raw --impure --expr \
+        mapfile -t pkgs < <(nix eval --accept-flake-config --raw --impure --expr \
               "builtins.concatStringsSep \"\\n\" (builtins.attrNames (builtins.getFlake \"$target\").packages.\"$system\")" \
               2>/dev/null) || true
     fi
 
     for p in "${pkgs[@]}"; do
-        nix build "$target#$p" --no-link 2>"$log_dir/build-$p.log" || failed+=("$p")
+        nix build --accept-flake-config "$target#$p" --no-link 2>"$log_dir/build-$p.log" || failed+=("$p")
     done
 
     if (( ${#failed[@]} > 0 )); then

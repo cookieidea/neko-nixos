@@ -86,10 +86,10 @@ sudo bash install.sh cookie /mnt
 - 把目标机生成的 hardware-config 部署为 `configuration/device/hardware-config.nix`；
 - 预构建 → `nixos-install` → 设用户密码。
 
-也可以手动先跑 disko（已挂载时 `install.sh` 不会再跑）：
+也可以在仓库根目录先手动跑 disko（已挂载时 `install.sh` 不会再跑）：
 
 ```bash
-sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+sudo nix --experimental-features "nix-command flakes" run --accept-flake-config .#disko -- \
   --mode destroy,format,mount ./configuration/device/disk-config.nix
 ```
 
@@ -236,8 +236,10 @@ disko 生成的标签是 `disk-main-root` 和 `disk-main-ESP`。
 
 ### 重新分区
 
+在仓库根目录执行：
+
 ```bash
-sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+sudo nix --experimental-features "nix-command flakes" run --accept-flake-config .#disko -- \
   --mode destroy,format,mount ./configuration/device/disk-config.nix
 ```
 

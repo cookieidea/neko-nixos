@@ -68,7 +68,10 @@ if [[ -n "$MNT" ]]; then
             echo "已取消。" >&2
             exit 1
         fi
-        nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+        # 用 flake 自身暴露的 disko app（复用 flake.lock 的锁定版本），
+        # 不再解析 github:nix-community/disko/latest —— 后者走 GitHub API，
+        # 共享出口 IP 被匿名限流时会直接 HTTP 403 失败。
+        nix --experimental-features "nix-command flakes" run --accept-flake-config "$SRC#disko" -- \
             --mode destroy,format,mount "$SRC/configuration/device/disk-config.nix"
     fi
     bash "$HERE/scripts/bootstrap.sh" "$TARGET_USER" "$MNT" "$SRC" "$FLAKE_HOST"

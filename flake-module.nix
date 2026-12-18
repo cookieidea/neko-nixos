@@ -126,6 +126,9 @@
           write-flake = mkApp (config.flake-file.apps.write-flake p);
           write-inputs = mkApp (config.flake-file.apps.write-inputs p);
           write-lock = mkApp (config.flake-file.apps.write-lock p);
+          # 供安装脚本使用：复用 flake.lock 中锁定的 disko，避免
+          # github:nix-community/disko/latest 走 GitHub API 触发匿名限流。
+          disko = mkApp disko.packages.${system}.default;
         }
       );
 
