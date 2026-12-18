@@ -10,7 +10,7 @@ BOOTSTRAP_NIX_CONFIG='accept-flake-config = true
 extra-experimental-features = nix-command flakes
 extra-substituters = https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://cache.lantian.pub/lantian https://noctalia.cachix.org https://nekobox.cachix.org https://cache.numtide.com https://cook-nixvim.cachix.org https://nix-community.cachix.org
 extra-trusted-public-keys = lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= noctalia.cachix.org-1:pCOR47nnMeo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= nekobox.cachix.org-1:bRpp0vZK2Uq/vnydXC+uuOmFJW3W6fN4PI5PDy4iD+s= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= cook-nixvim.cachix.org-1:LjCZ3VSYrcwTQxHpd834EIswdkfHoSd/EsKUYLRruF4= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs='
-export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\\n'}$BOOTSTRAP_NIX_CONFIG"
+export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}$BOOTSTRAP_NIX_CONFIG"
 
 require_root() {
     if [[ $EUID -ne 0 ]]; then
@@ -46,8 +46,8 @@ prepare_source() {
 # 从 flake 配置读取 hostname（flake-file 生成后 hostname 在 flake-module.nix）。
 resolve_host() {
     if [[ -z "${FLAKE_HOST:-}" ]]; then
-        FLAKE_HOST="$(sed -n 's/^ *hostname *= *"\\([^"]*\\)".*/\\1/p' "$SRC/flake-module.nix" 2>/dev/null | head -1)"
-        [[ -n "$FLAKE_HOST" ]] || FLAKE_HOST="$(sed -n 's/^ *hostname *= *"\\([^"]*\\)".*/\\1/p' "$SRC/flake.nix" 2>/dev/null | head -1)"
+        FLAKE_HOST="$(sed -n 's/^ *hostname *= *"\([^"]*\)".*/\1/p' "$SRC/flake-module.nix" 2>/dev/null | head -1)"
+        [[ -n "$FLAKE_HOST" ]] || FLAKE_HOST="$(sed -n 's/^ *hostname *= *"\([^"]*\)".*/\1/p' "$SRC/flake.nix" 2>/dev/null | head -1)"
         if [[ -z "$FLAKE_HOST" ]]; then
             echo "错误：无法从 $SRC/flake.nix 读取 hostname。" >&2
             exit 1
@@ -62,7 +62,7 @@ set_username() {
     local file current new
     file="$SRC/flake-module.nix"
     [[ -f "$file" ]] || file="$SRC/flake.nix"
-    current="$(sed -n 's/^ *username = "\\([^"]*\\)";.*/\\1/p' "$file" | head -1)"
+    current="$(sed -n 's/^ *username = "\([^"]*\)";.*/\1/p' "$file" | head -1)"
     if [[ -z "$current" ]]; then
         echo "错误：在 $file 中找不到 username 定义，无法设置用户名。" >&2
         exit 1
@@ -72,8 +72,8 @@ set_username() {
         return 0
     fi
     echo "==> 设置用户名：$current → $target ..."
-    sed -i -E "s|^( *username = )\\"$current\\";|\\1\\"$target\\";|" "$file"
-    new="$(sed -n 's/^ *username = "\\([^"]*\\)";.*/\\1/p' "$file" | head -1)"
+    sed -i -E "s|^( *username = )\"$current\";|\1\"$target\";|" "$file"
+    new="$(sed -n 's/^ *username = "\([^"]*\)";.*/\1/p' "$file" | head -1)"
     if [[ "$new" != "$target" ]]; then
         echo "错误：用户名替换失败（$file 中仍为 $new），请手工检查。" >&2
         exit 1
@@ -100,10 +100,10 @@ prebuild_packages() {
 
     local system pkgs=()
     if system="$(nix eval --accept-flake-config --raw --impure --expr \
-          "(builtins.getFlake \\"$target\\").nixosConfigurations.\\"$FLAKE_HOST\\".pkgs.stdenv.hostPlatform.system" \
+          "(builtins.getFlake \"$target\").nixosConfigurations.\"$FLAKE_HOST\".pkgs.stdenv.hostPlatform.system" \
           2>/dev/null)" && [[ -n "$system" ]]; then
         mapfile -t pkgs < <(nix eval --accept-flake-config --raw --impure --expr \
-              "builtins.concatStringsSep \\"\\\\n\\" (builtins.attrNames (builtins.getFlake \\"$target\\").packages.\\"$system\\"))" \
+              "builtins.concatStringsSep \"\\n\" (builtins.attrNames (builtins.getFlake \"$target\").packages.\"$system\")" \
               2>/dev/null) || true
     fi
 
