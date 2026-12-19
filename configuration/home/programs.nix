@@ -21,6 +21,10 @@
         user.email = "jhbhyvv@outlook.com";
         # /etc/nixos 通常由 root 管理，需要声明 safe.directory。
         safe.directory = "/etc/nixos";
+        # git config 由 Home Manager 生成（只读），不能跑 `gh auth setup-git`。
+        # 让 git 通过 gh 的 credential helper 从 keyring 取 GitHub token。
+        credential."https://github.com".helper = "!gh auth git-credential";
+        credential."https://gist.github.com".helper = "!gh auth git-credential";
       };
     };
     starship.enable = true;
