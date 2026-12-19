@@ -53,6 +53,7 @@ in
   };
   # AccountsService 登录头像。
   system.activationScripts.noctaliaGreeterAvatar = lib.stringAfter [ "users" ] ''
+        install -d -m 0700 /var/lib/AccountsService/users
         mkdir -p /var/lib/AccountsService/icons
         cp -f ${../home/dotfiles/avatar.png} /var/lib/AccountsService/icons/${username}
         chmod 0644 /var/lib/AccountsService/icons/${username}

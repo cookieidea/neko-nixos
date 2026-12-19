@@ -27,13 +27,15 @@ default user: cookie
 Btrfs 子卷：
 
 ```text
-@           → /
-@home       → /home
-@nix        → /nix
-@snapshots  → /.snapshots
+@               → /
+@home           → /home
+@home-snapshots → /home/.snapshots
+@nix            → /nix
+@snapshots      → /.snapshots
 ```
 
-`@`、`@home`、`@nix` 使用 `compress=zstd,noatime`；`@snapshots` 只用 `noatime`。
+`@`、`@home`、`@nix` 使用 `compress=zstd,noatime`；`@snapshots`、`@home-snapshots` 只用 `noatime`。
+（`@home-snapshots` 是 snapper 的 `home` 配置要求的 `/home/.snapshots` 子卷。）
 
 根分区是 LUKS（映射名 `cryptroot`）里套 Btrfs：`allowDiscards = true`、`crypttabExtraOpts = [ "tpm2-device=auto" ]`，
 配 `boot.initrd.systemd.tpm2.enable` + `security.tpm2.enable`。
