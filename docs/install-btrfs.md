@@ -117,6 +117,39 @@ nixos-install
 设置用户密码
 ```
 
+### 内存较小的机器：最小系统两阶段安装
+
+`install.sh` 会先在 live environment 的 `/nix/.rw-store` 里预构建完整系统闭包，而该目录是 tmpfs（默认容量约为物理内存的 50%，inode 上限也约为内存页数的一半）。16G 内存机器上 tmpfs 只有约 8G，桌面配置的闭包远大于这个值，会在 `prebuild_packages` 阶段报 `No space left on device`。
+
+这种情况改为先装最小系统，重启后在已落盘的 `/nix` 上再切换到完整配置：
+
+阶段 1（live ISO）：
+
+```bash
+cd /tmp
+git clone https://github.com/cookieidea/neko-nixos.git
+cd neko-nixos
+sudo bash scripts/minimal-install.sh cookie /mnt
+```
+
+- 同样使用 `configuration/device/disk-config.nix` 分区挂载（会清掉整块 `/dev/nvme0n1`，先备份）
+- 用 `configuration/minimal.nix` 生成最小 `configuration.nix`，再执行 `nixos-install --root /mnt`
+- 用户名需与 `flake-module.nix` 的 `username` 一致；最小系统登录密码默认 `neko1234`，可用 `MINIMAL_PASSWORD=...` 覆盖
+- LUKS 口令在 disko 阶段自行输入
+
+重启进入最小 NixOS（输入上一步设置的 LUKS 口令），阶段 2：
+
+```bash
+git clone https://github.com/cookieidea/neko-nixos.git ~/neko-nixos
+cd ~/neko-nixos
+sudo bash scripts/switch-full.sh cookie
+```
+
+- `switch-full.sh` 会用本机 `/etc/nixos/hardware-configuration.nix` 覆盖 `configuration/device/hardware-config.nix`，然后执行 `nixos-rebuild switch --flake .#ATRI`
+- 完整闭包下载到目标盘的 `/nix`，不再受 live tmpfs 容量和 inode 限制
+- 切换成功后仓库会部署到 `/etc/nixos`
+- 重启进入完整配置；首次启动仍输入 LUKS 口令，进系统后按 [首次启动](#4-首次启动) 注册 TPM2
+
 ## 4. 首次启动
 
 ```bash
