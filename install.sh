@@ -63,7 +63,7 @@ set_username "$TARGET_USER"
 if [[ -n "$MNT" ]]; then
     # 全新安装：$MNT 未挂载 → 用 disko 分区、格式化、挂载（会清盘，先确认）。
     if ! mountpoint -q "$MNT"; then
-        echo "==> $MNT 未挂载，将用 disko 分区、格式化并挂载（会清空 disk-config 里的整块盘；LUKS 会要你设 passphrase）..."
+        echo "==> $MNT 未挂载，将用 disko 分区、格式化并挂载（会清空 disk-config 里的整块盘；LUKS 口令由脚本设置）..."
         read -r -p "继续？[y/N] " ans
         if [[ "$ans" != [yY] ]]; then
             echo "已取消。" >&2
@@ -72,8 +72,7 @@ if [[ -n "$MNT" ]]; then
         # 用 flake 自身暴露的 disko app（复用 flake.lock 的锁定版本），
         # 不再解析 github:nix-community/disko/latest —— 后者走 GitHub API，
         # 共享出口 IP 被匿名限流时会直接 HTTP 403 失败。
-        nix --experimental-features "nix-command flakes" run --accept-flake-config "$SRC#disko" -- \
-            --mode destroy,format,mount "$SRC/configuration/device/disk-config.nix"
+        run_disko_destroy_format_mount "$SRC"
     fi
     bash "$HERE/scripts/bootstrap.sh" "$TARGET_USER" "$MNT" "$SRC" "$FLAKE_HOST"
 else

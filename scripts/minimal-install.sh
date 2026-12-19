@@ -14,8 +14,6 @@ if [[ -z "$TARGET_USER" || "$TARGET_USER" == "root" || ! "$TARGET_USER" =~ ^[a-z
     exit 1
 fi
 
-PASSWORD="${MINIMAL_PASSWORD:-neko1234}"
-
 require_root
 mkdir -p "$MNT"
 
@@ -30,8 +28,7 @@ fi
 
 if ! mountpoint -q "$MNT"; then
     echo "==> 使用 disko 分区、格式化并挂载 $MNT ..."
-    nix --experimental-features "nix-command flakes" run --accept-flake-config "$SRC#disko" -- \
-        --mode destroy,format,mount "$SRC/configuration/device/disk-config.nix"
+    run_disko_destroy_format_mount "$SRC"
 fi
 
 echo "==> 生成 $MNT 的 hardware-configuration.nix ..."
@@ -40,7 +37,7 @@ nixos-generate-config --no-filesystems --root "$MNT"
 MINIMAL_CONF="$(<"$SRC/configuration/minimal.nix")"
 MINIMAL_CONF="${MINIMAL_CONF//__USERNAME__/$TARGET_USER}"
 MINIMAL_CONF="${MINIMAL_CONF//__HOSTNAME__/$FLAKE_HOST}"
-MINIMAL_CONF="${MINIMAL_CONF//__PASSWORD__/$PASSWORD}"
+MINIMAL_CONF="${MINIMAL_CONF//__PASSWORD__/$USER_PASSWORD}"
 printf '%s\n' "$MINIMAL_CONF" > "$MNT/etc/nixos/configuration.nix"
 
 echo "==> 安装最小 NixOS 到 $MNT ..."

@@ -83,7 +83,7 @@ nixos-install --flake "$DEST/#$FLAKE_HOST"
 
 echo ""
 echo "==> 设置 $TARGET_USER 的登录密码 ..."
-if ! nixos-enter --root "$MNT" -c "passwd $TARGET_USER"; then
+if ! printf '%s:%s\n' "$TARGET_USER" "$USER_PASSWORD" | nixos-enter --root "$MNT" -c "chpasswd"; then
     echo "错误：用户密码设置失败。系统已安装，但请在重启前运行：" >&2
     echo "      nixos-enter --root $MNT -c 'passwd $TARGET_USER'" >&2
     exit 1

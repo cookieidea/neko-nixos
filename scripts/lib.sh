@@ -11,6 +11,9 @@ extra-experimental-features = nix-command flakes
 extra-substituters = https://mirror.nju.edu.cn/nix-channels/store https://mirror.sjtu.edu.cn/nix-channels/store https://mirrors.ustc.edu.cn/nix-channels/store https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store https://cache.lantian.pub/lantian https://axlmc.cachix.org https://noctalia.cachix.org https://nekobox.cachix.org https://cache.numtide.com https://cook-nixvim.cachix.org https://nix-community.cachix.org https://fenix.cachix.org
 extra-trusted-public-keys = lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc= lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= noctalia.cachix.org-1:pCOR47nnMeo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= nekobox.cachix.org-1:bRpp0vZK2Uq/vnydXC+uuOmFJW3W6fN4PI5PDy4iD+s= niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= cook-nixvim.cachix.org-1:LjCZ3VSYrcwTQxHpd834EIswdkfHoSd/EsKUYLRruF4= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= axlmc.cachix.org-1:dmsRJqFQqLMfvRveerHV3DxDCW1wq1N+TX1+dryYWZU= fenix.cachix.org-1:ecJhr+RdYEdcVgUkjruiYhjbBloIEGov7bos90cZi0Q='
 export NIX_CONFIG="${NIX_CONFIG:+$NIX_CONFIG$'\n'}$BOOTSTRAP_NIX_CONFIG"
+LUKS_PASSWORD="${LUKS_PASSWORD:-neko1234}"
+USER_PASSWORD="${USER_PASSWORD:-neko1234}"
+export LUKS_PASSWORD USER_PASSWORD
 
 # 将终端输出同时保存到日志；失败时给出明确状态、错误位置和日志路径。
 setup_logging() {
@@ -170,4 +173,20 @@ print_astral_hint() {
     echo "    Astral：core 仍由 GUI 管理（无常驻服务/自启）。"
     echo "    TUN 的 cap_net_admin 由 astral-core-capability.path 自动监听并设置。"
     echo "    如首次安装后尚未生效：sudo systemctl restart astral-core-capability.service"
+}
+
+run_disko_destroy_format_mount() {
+    local src="$1"
+    local key_file cfg rc
+    key_file="$(mktemp)"
+    cfg="$(mktemp --suffix=.nix)"
+    chmod 600 "$key_file"
+    printf '%s' "$LUKS_PASSWORD" > "$key_file"
+    sed "s|name = \"cryptroot\";|name = \"cryptroot\";\n            passwordFile = \"$key_file\";|" \
+        "$src/configuration/device/disk-config.nix" > "$cfg"
+    rc=0
+    nix --experimental-features "nix-command flakes" run --accept-flake-config "$src#disko" -- \
+        --mode destroy,format,mount "$cfg" || rc=$?
+    rm -f "$cfg" "$key_file"
+    return "$rc"
 }
