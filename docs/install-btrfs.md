@@ -38,7 +38,7 @@ Btrfs 子卷：
 根分区是 LUKS（映射名 `cryptroot`）里套 Btrfs：`allowDiscards = true`、`crypttabExtraOpts = [ "tpm2-device=auto" ]`，
 配 `boot.initrd.systemd.tpm2.enable` + `security.tpm2.enable`。
 
-安装脚本会把 LUKS 口令设为 `LUKS_PASSWORD`（默认 `neko1234`）；第一次启动 initrd 仍要输这个密码，
+安装脚本运行时会要求设置 LUKS 口令（输入两次、不回显）；第一次启动 initrd 仍要输这个密码，
 进系统后把 TPM2 注册进 LUKS keyslot，之后开机自动解锁：
 
 ```bash
@@ -79,7 +79,7 @@ cd /tmp/neko-nixos
 sudo bash install.sh cookie /mnt
 ```
 
-LUKS 口令与 `cookie` 的登录密码由脚本设置，默认均为 `neko1234`，可在运行时通过环境变量覆盖（写在 `sudo` 后）：
+LUKS 口令与 `cookie` 的登录密码在安装脚本运行时交互设置（输入两次、不回显）；也可以在运行时通过环境变量预先传入以跳过询问（写在 `sudo` 后）：
 
 ```bash
 sudo LUKS_PASSWORD='...' USER_PASSWORD='...' bash install.sh cookie /mnt
@@ -140,8 +140,8 @@ sudo bash scripts/minimal-install.sh cookie /mnt
 
 - 同样使用 `configuration/device/disk-config.nix` 分区挂载（会清掉整块 `/dev/nvme0n1`，先备份）
 - 用 `configuration/minimal.nix` 生成最小 `configuration.nix`，再执行 `nixos-install --root /mnt`
-- 用户名需与 `flake-module.nix` 的 `username` 一致；LUKS 口令与登录密码由脚本设置，默认均为 `neko1234`，可在运行时通过 `LUKS_PASSWORD` / `USER_PASSWORD` 覆盖（写在 `sudo` 后）
-- 重启进入最小 NixOS 时输入脚本设置的 LUKS 口令
+- 用户名需与 `flake-module.nix` 的 `username` 一致；LUKS 口令与登录密码在脚本运行时交互设置（输入两次、不回显），也可用 `LUKS_PASSWORD` / `USER_PASSWORD` 预先传入（写在 `sudo` 后）
+- 重启进入最小 NixOS 时输入刚设置的 LUKS 口令
 
 阶段 2：
 
@@ -187,7 +187,7 @@ sudo snapper -c home list
 
 ## 5. 密码与 SSH
 
-LUKS 口令与用户登录密码由安装脚本设置，默认均为 `neko1234`，可在运行时通过 `LUKS_PASSWORD` / `USER_PASSWORD` 覆盖（写在 `sudo` 后）。密码不会写入仓库的 Nix 配置；最小系统阶段会替换进目标机 `/etc/nixos/configuration.nix` 的 `initialPassword`。
+LUKS 口令与用户登录密码在安装脚本运行时交互设置（输入两次、不回显），也可通过 `LUKS_PASSWORD` / `USER_PASSWORD` 预先传入（写在 `sudo` 后）。密码不会写入仓库的 Nix 配置；最小系统阶段会替换进目标机 `/etc/nixos/configuration.nix` 的 `initialPassword`。
 
 SSH 只允许 public key authentication，并禁止 root 直接登录。
 

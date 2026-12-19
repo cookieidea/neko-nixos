@@ -26,8 +26,11 @@ if [[ -n "$REPO_USER" && "$TARGET_USER" != "$REPO_USER" ]]; then
     exit 1
 fi
 
+prompt_user_password
+
 if ! mountpoint -q "$MNT"; then
     echo "==> 使用 disko 分区、格式化并挂载 $MNT ..."
+    prompt_luks_password
     run_disko_destroy_format_mount "$SRC"
 fi
 
