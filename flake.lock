@@ -27,17 +27,17 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797211031,
-        "narHash": "sha256-d8SILVWgAQ3rhu77n4Fiyp/tvEXv2AiLgpwjWZxBRWA=",
-        "ref": "refs/heads/main",
-        "rev": "0aeb46225378637e1b93ae1fb62ba24edab86163",
-        "revCount": 9497,
+        "lastModified": 1797612662,
+        "narHash": "sha256-hWpBfAAaI4k+ztNN2YVq5bvjE2tnPUK1aKTnhB5FR1I=",
+        "ref": "HEAD",
+        "rev": "fe618c5da0f0dd1114adbe5ab8d7f4327fbe6093",
+        "revCount": 9518,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/Axolotl-Launcher/Axolotl"
       },
       "original": {
-        "rev": "0aeb46225378637e1b93ae1fb62ba24edab86163",
+        "rev": "fe618c5da0f0dd1114adbe5ab8d7f4327fbe6093",
         "type": "git",
         "url": "https://github.com/Axolotl-Launcher/Axolotl"
       }
