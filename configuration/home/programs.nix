@@ -62,15 +62,15 @@
     nixcord = {
       enable = true;
       discord = {
-        enable = true;
-        # 必须显式启用 Vencord，否则装出来的只是原版 Discord
-        # （两者都关时 nixcord 会给出 warning）。
-        vencord.enable = true;
-        # 原生 Phoenix 客户端 + Sunbird 插件运行时。Electron 版保留，
-        # 菜单里会多一个 Phoenix。
+        # Electron 版继续用 Vencord。
+        electron = {
+          enable = true;
+          clientMod = "vencord";
+        };
+        # 原生 Phoenix 客户端 + Sunbird 插件运行时。
         phoenix = {
           enable = true;
-          sunbird.enable = true;
+          clientMod = "sunbird";
         };
       };
     };
