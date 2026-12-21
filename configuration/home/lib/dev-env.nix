@@ -9,7 +9,10 @@
     CARGO_HOME = "/home/${username}/.cargo";
   };
 
-  devBinPath = [ "$HOME/.cargo/bin" "$HOME/.npm-global/bin" ];
+  devBinPath = [
+    "$HOME/.cargo/bin"
+    "$HOME/.npm-global/bin"
+  ];
 
   npmrc = ''
     registry=https://registry.npmmirror.com
@@ -17,19 +20,19 @@
   '';
   cargoConfig = ''
     [source.crates-io]
-    replace-with = 'ustc'
-    [source.ustc]
-    registry = "sparse+https://mirrors.ustc.edu.cn/crates.io-index/"
+    replace-with = 'cernet'
+    [source.cernet]
+    registry = "sparse+https://mirrors.cernet.edu.cn/crates.io-index/"
     [net]
     git-fetch-with-cli = true
   '';
   pipConf = ''
     [global]
-    index-url = https://mirrors.ustc.edu.cn/pypi/simple
+    index-url = https://mirrors.cernet.edu.cn/pypi/web/simple
   '';
   uvToml = ''
     [[index]]
-    url = "https://mirrors.ustc.edu.cn/pypi/simple"
+    url = "https://mirrors.cernet.edu.cn/pypi/web/simple"
     default = true
   '';
 }
