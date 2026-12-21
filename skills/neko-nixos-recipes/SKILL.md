@@ -16,8 +16,8 @@ description: cookieidea/neko-nixos 主机 ATRI 的实战经验库。Use when wor
 
 ## 镜像/缓存（国内环境）
 
-- nixpkgs 源：`git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-unstable&shallow=1`；home-manager：GitCode
-- substituters：USTC 优先 + TUNA（TUNA 的 `nix-cache-info` 常年 403，warning 无害）+ nekobox.cachix.org（自建）
+- nixpkgs 源：`git+https://mirrors.cernet.edu.cn/nixpkgs.git?ref=nixos-unstable&shallow=1`；home-manager：GitCode
+- nix-channels substituter：`https://mirrors.cernet.edu.cn/nix-channels/store`（302 调度）；另有 lantian/axlmc/noctalia/nekobox/numtide/cook-nixvim/nix-community/fenix；nekobox.cachix.org 是自建
 - cachix 推送：`cachix push nekobox <store-path>`；nixpkgs 标准包（如 zulu JDK）官方缓存已有，**不要重复推**
 - pkgs.fetchgit 优于 builtins.fetchGit：固定输出且不在求值期联网；相比 GitHub codeload tarball，git commit 寻址更稳定
 - maven/gradle：GDK-Proton 的 wine 版本 json 在 installer jar 里（`unzip installer.jar version.json`）
