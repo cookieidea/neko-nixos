@@ -13,6 +13,8 @@
         nix-cachyos-kernel
         noctalia
         noctalia-greeter
+        noctalia-plugins
+        noctalia-community-plugins
         agenix
         bestclient
         mark-shot
@@ -49,7 +51,15 @@
       };
 
       selfPackages = import ./configuration/pkgs { inherit pkgs; };
-      hmLib = import ./configuration/home/lib.nix { inherit pkgs selfPackages username; };
+      hmLib = import ./configuration/home/lib.nix {
+        inherit
+          pkgs
+          selfPackages
+          username
+          noctalia-plugins
+          noctalia-community-plugins
+          ;
+      };
 
       hmModule = {
         imports = [ home-manager.nixosModules.home-manager ];
@@ -75,6 +85,8 @@
             bilihud
             selfPackages
             noctalia
+            noctalia-plugins
+            noctalia-community-plugins
             bestclient
             mark-shot
             llm-agents-nix

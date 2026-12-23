@@ -3,6 +3,8 @@
   pkgs,
   username,
   nix-vscode-extensions,
+  noctalia-plugins,
+  noctalia-community-plugins,
   ...
 }:
 
@@ -47,13 +49,14 @@
       ];
     };
 
-    # Noctalia V5；按 username 替换配置中的家目录。
+    # Noctalia V5；替换配置中的家目录与插件源路径。
     noctalia = {
       enable = true;
       systemd.enable = false;
-      settings = builtins.replaceStrings [ "__NEKO_HOME__" ] [ "/home/${username}" ] (
-        builtins.readFile ./dotfiles/config/noctalia/config.toml
-      );
+      settings = builtins.replaceStrings
+        [ "__NEKO_HOME__" "__NOCTALIA_PLUGINS__" "__NOCTALIA_COMMUNITY_PLUGINS__" ]
+        [ "/home/${username}" "${noctalia-plugins}" "${noctalia-community-plugins}" ]
+        (builtins.readFile ./dotfiles/config/noctalia/config.toml);
     };
 
     # Discord（Vencord/Equicord）的声明式封装。

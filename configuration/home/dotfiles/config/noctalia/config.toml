@@ -34,7 +34,6 @@ end = [
     "media",
     "tray",
     "wallpaper",
-    "mpvpaper",
     "volume",
     "notifications",
     "session",
@@ -231,17 +230,26 @@ fill_mode = "crop"
 
 
 [plugins]
-enabled = ["noctalia/kaomoji", "noctalia/mpvpaper", "8bury/mini-docker", "cookie/translator"]
+enabled = ["noctalia/kaomoji", "8bury/mini-docker"]
 
-# 自定义翻译插件源（cookie/translator，MyMemory 后端国内直连）
-#
-# 固定 commit：不固定时 Noctalia 每次解析 HEAD，插件仓库一更新就会改变
-# 已部署的插件内容，与 Nix 配置「同一份配置收敛到同一状态」的前提冲突，
-# 出问题时也难以复现。升级插件时改这一行的 sha 即可。
+# 官方插件源：由 flake input 固定版本，Noctalia 只读。
+[[plugins.source]]
+kind = "path"
+location = "__NOCTALIA_PLUGINS__"
+name = "official"
+enabled = true
+
+# 社区插件源：mini-docker 在 community-plugins，不在 official-plugins。
+[[plugins.source]]
+kind = "path"
+location = "__NOCTALIA_COMMUNITY_PLUGINS__"
+name = "community"
+enabled = true
+
+# 自定义插件源，保留。
 [[plugins.source]]
 kind = "git"
 location = "https://github.com/cookieidea/noctalia-plugins"
-commit = "b3ac6cc1513f0d868b20aa773a7aa7b3bed2b6f7"
 name = "custom"
 
 [widget.active_window]
@@ -257,14 +265,3 @@ pinned = ["Fcitx"]
 
 [widget.mini-docker]
 type = "8bury/mini-docker:mini-docker"
-
-[widget.mpvpaper]
-type = "noctalia/mpvpaper:mpvpaper"
-
-[plugin_settings."cookie/translator"]
-target_lang = "zh"
-
-[plugin_settings."noctalia/mpvpaper"]
-mpv_options = "--script=~/.config/noctalia/mpv-hook.lua no-audio loop-file=inf hwdec=auto osc=no osd-level=0 load-scripts=no"
-picker_placement = "floating"
-video_directory = "__NEKO_HOME__/Pictures/Wallpapers/video"

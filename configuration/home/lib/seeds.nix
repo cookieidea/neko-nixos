@@ -1,5 +1,5 @@
 # activation 复制到 $HOME 的可写种子文件。
-{ pkgs, username }:
+{ pkgs, username, noctalia-plugins, noctalia-community-plugins }:
 
 {
   seedKittyTheme     = "${./../dotfiles/config/kitty/themes/noctalia.conf}";
@@ -8,8 +8,8 @@
   # activation 会把配置复制为可写文件，因此这里先按 username 替换家目录。
   seedNoctaliaConfig = pkgs.writeText "noctalia-config.toml"
     (builtins.replaceStrings
-      [ "__NEKO_HOME__" ]
-      [ "/home/${username}" ]
+      [ "__NEKO_HOME__" "__NOCTALIA_PLUGINS__" "__NOCTALIA_COMMUNITY_PLUGINS__" ]
+      [ "/home/${username}" "${noctalia-plugins}" "${noctalia-community-plugins}" ]
       (builtins.readFile ./../dotfiles/config/noctalia/config.toml));
   seedMangoHud       = "${./../dotfiles/config/MangoHud/MangoHud.conf}";
   # mark-shot 的配置含密钥，由 activation 注入，因此必须是可写副本。

@@ -940,6 +940,22 @@
         "url": "https://github.com/noctalia-dev/noctalia.git"
       }
     },
+    "noctalia-community-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797431404,
+        "narHash": "sha256-cJDeFpjLFszUTJ5JPPT2T3RWjtG10Vxiuc1Yy/8shgM=",
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "rev": "2aa247e8fcfee57e520048e02eca3e33dfebfe67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-plugins",
+        "type": "github"
+      }
+    },
     "noctalia-greeter": {
       "inputs": {
         "nixpkgs": [
@@ -959,6 +975,22 @@
         "ref": "main",
         "type": "git",
         "url": "https://github.com/noctalia-dev/noctalia-greeter"
+      }
+    },
+    "noctalia-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797987797,
+        "narHash": "sha256-lSek7v3EG4jBCY6vQkFaNt2BetQineURLpgJTBhgVl0=",
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "rev": "b18a8380655dff1eee8c3bb8807c5f5e2ffa7f5b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "official-plugins",
+        "type": "github"
       }
     },
     "root": {
@@ -983,7 +1015,9 @@
         "nixpak": "nixpak_2",
         "nixpkgs": "nixpkgs_5",
         "noctalia": "noctalia",
+        "noctalia-community-plugins": "noctalia-community-plugins",
         "noctalia-greeter": "noctalia-greeter",
+        "noctalia-plugins": "noctalia-plugins",
         "uu-remote-linux": "uu-remote-linux"
       }
     },

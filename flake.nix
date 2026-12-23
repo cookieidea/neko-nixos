@@ -103,9 +103,17 @@
     };
     nixpkgs.url = "git+https://mirrors.cernet.edu.cn/nixpkgs.git?ref=nixos-unstable&shallow=1";
     noctalia.url = "git+https://github.com/noctalia-dev/noctalia.git?ref=cachix";
+    noctalia-community-plugins = {
+      url = "github:noctalia-dev/community-plugins";
+      flake = false;
+    };
     noctalia-greeter = {
       url = "git+https://github.com/noctalia-dev/noctalia-greeter?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
     };
     uu-remote-linux = {
       url = "github:VallierDev/uu-remote-linux";

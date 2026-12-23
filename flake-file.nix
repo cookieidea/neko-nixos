@@ -53,6 +53,14 @@
         url = "git+https://github.com/noctalia-dev/noctalia-greeter?ref=main";
         inputs.nixpkgs.follows = "nixpkgs";
       };
+      noctalia-plugins = {
+        url = "github:noctalia-dev/official-plugins";
+        flake = false;
+      };
+      noctalia-community-plugins = {
+        url = "github:noctalia-dev/community-plugins";
+        flake = false;
+      };
       nix-flatpak = {
         url = "github:gmodena/nix-flatpak";
       };
