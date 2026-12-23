@@ -8,6 +8,11 @@
   ...
 }:
 
+let
+  noctaliaPluginSources = import ./lib/noctalia-plugin-sources.nix {
+    inherit pkgs noctalia-plugins noctalia-community-plugins;
+  };
+in
 {
   programs = {
     axolotl-launcher = {
@@ -53,10 +58,11 @@
     noctalia = {
       enable = true;
       systemd.enable = false;
-      settings = builtins.replaceStrings
-        [ "__NEKO_HOME__" "__NOCTALIA_PLUGINS__" "__NOCTALIA_COMMUNITY_PLUGINS__" ]
-        [ "/home/${username}" "${noctalia-plugins}" "${noctalia-community-plugins}" ]
-        (builtins.readFile ./dotfiles/config/noctalia/config.toml);
+      settings =
+        builtins.replaceStrings
+          [ "__NEKO_HOME__" "__NOCTALIA_PLUGINS__" "__NOCTALIA_COMMUNITY_PLUGINS__" ]
+          [ "/home/${username}" "${noctaliaPluginSources.official}" "${noctaliaPluginSources.community}" ]
+          (builtins.readFile ./dotfiles/config/noctalia/config.toml);
     };
 
     # Discord（Vencord/Equicord）的声明式封装。
