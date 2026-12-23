@@ -247,12 +247,6 @@ location = "__NOCTALIA_COMMUNITY_PLUGINS__"
 name = "community"
 enabled = true
 
-# 自定义插件源，保留。
-[[plugins.source]]
-kind = "git"
-location = "https://github.com/cookieidea/noctalia-plugins"
-name = "custom"
-
 [widget.active_window]
 min_length = 0
 
