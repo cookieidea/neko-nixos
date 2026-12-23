@@ -6,6 +6,7 @@ sound_volume = 1.0
 sound_theme = "freedesktop"
 
 [backdrop]
+enabled = true
 blur_intensity = 0.68999998457729816
 tint_intensity = 0.0
 
