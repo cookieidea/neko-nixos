@@ -17,8 +17,26 @@ in
   programs = {
     axolotl-launcher = {
       enable = true;
-      # waylandcraft 等模组 dlopen libxkbcommon（zulu java wrapper 的 LD_LIBRARY_PATH 没带）。
-      launchEnv.LD_LIBRARY_PATH = "${pkgs.libxkbcommon}/lib:${pkgs.pipewire.jack}/lib";
+      # waylandcraft 等模组 dlopen libxkbcommon；LWJGL 的 GLFW 还会 dlopen X11/Wayland 库。
+      launchEnv.LD_LIBRARY_PATH = pkgs.lib.concatStringsSep ":" (
+        [
+          "${pkgs.libxkbcommon}/lib"
+          "${pkgs.pipewire.jack}/lib"
+        ]
+        ++ map (p: "${p}/lib") [
+          pkgs.libx11
+          pkgs.libxext
+          pkgs.libxrender
+          pkgs.libxrandr
+          pkgs.libxcursor
+          pkgs.libxi
+          pkgs.libxxf86vm
+          pkgs.libxtst
+          pkgs.libxfixes
+          pkgs.wayland
+          pkgs.libglvnd
+        ]
+      );
     };
 
     git = {
