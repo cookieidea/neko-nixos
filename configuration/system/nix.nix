@@ -20,6 +20,9 @@ let
 in
 
 {
+  # 不需要 NixOS manual / nixos-help（省约 30M 的 nixos-manual-html）。
+  documentation.nixos.enable = false;
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
