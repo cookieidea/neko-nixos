@@ -35,6 +35,16 @@ in
           pkgs.libxfixes
           pkgs.wayland
           pkgs.libglvnd
+          pkgs.pipewire
+          pkgs.libpulseaudio
+          pkgs.alsa-lib
+          pkgs.libxinerama
+          pkgs.libdecor
+          pkgs.libxcb
+          pkgs.vulkan-loader
+          pkgs.stdenv.cc.cc.lib
+          pkgs.dbus.lib
+          pkgs.portaudio
         ]
       );
     };
