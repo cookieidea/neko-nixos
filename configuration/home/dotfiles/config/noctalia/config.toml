@@ -207,24 +207,6 @@ wallpaper_scheme = "m3-content"
 builtin_ids = ["kitty", "qt", "starship"]
 community_ids = []
 
-# NyxMellow 动态 fcitx5 皮肤（mellow 形状 + Material You 自动取色）
-# 下段路径使用占位符，由 programs.nix 部署时按 username 替换。
-[theme.templates.user.nyxmellow_theme]
-index = 0
-input_path = "__NEKO_HOME__/.local/share/fcitx5/themes/nyxmellow/templates/theme.conf"
-output_path = "__NEKO_HOME__/.local/share/fcitx5/themes/nyxmellow/theme.conf"
-
-[theme.templates.user.nyxmellow_panel]
-index = 1
-input_path = "__NEKO_HOME__/.local/share/fcitx5/themes/nyxmellow/templates/panel.svg"
-output_path = "__NEKO_HOME__/.local/share/fcitx5/themes/nyxmellow/panel.svg"
-
-[theme.templates.user.nyxmellow_highlight]
-index = 2
-input_path = "__NEKO_HOME__/.local/share/fcitx5/themes/nyxmellow/templates/highlight.svg"
-output_path = "__NEKO_HOME__/.local/share/fcitx5/themes/nyxmellow/highlight.svg"
-post_hook = "if pgrep -x fcitx5 >/dev/null 2>&1; then pkill -x fcitx5; sleep 1; fcitx5 -d >/dev/null 2>&1 & fi"
-
 [wallpaper]
 directory = "__NEKO_HOME__/Pictures/Wallpapers"
 fill_mode = "crop"

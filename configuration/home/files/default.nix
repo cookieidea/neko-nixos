@@ -196,17 +196,6 @@
       source = ../dotfiles/config/niri/scripts/scratch-menu-render.py;
     };
 
-    # Fcitx5 动态主题模板。
-    ".local/share/fcitx5/themes/nyxmellow/templates/theme.conf" = {
-      source = ../dotfiles/local/share/fcitx5/themes/nyxmellow/templates/theme.conf;
-    };
-    ".local/share/fcitx5/themes/nyxmellow/templates/panel.svg" = {
-      source = ../dotfiles/local/share/fcitx5/themes/nyxmellow/templates/panel.svg;
-    };
-    ".local/share/fcitx5/themes/nyxmellow/templates/highlight.svg" = {
-      source = ../dotfiles/local/share/fcitx5/themes/nyxmellow/templates/highlight.svg;
-    };
-
     # 国内镜像配置来自 home/lib.nix。
     ".npmrc".text = hmLib.npmrc;
     ".cargo/config.toml".text = hmLib.cargoConfig;
