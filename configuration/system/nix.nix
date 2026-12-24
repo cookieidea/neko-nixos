@@ -20,8 +20,8 @@ let
 in
 
 {
-  # 不需要 NixOS manual / nixos-help（省约 30M 的 nixos-manual-html）。
-  documentation.nixos.enable = false;
+  # 不要任何系统文档（manual / man / info / share/doc）。
+  documentation.enable = false;
 
   nix.settings.experimental-features = [
     "nix-command"
