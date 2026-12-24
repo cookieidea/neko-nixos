@@ -1,10 +1,19 @@
 # XDG 数据与配置文件部署。
 { pkgs, username, ... }:
 
+let
+  wanxiangGrammar = pkgs.fetchurl {
+    url = "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram";
+    hash = "sha256-9SQpnjQneIPzYGjsLNA2uskdFmVsOfZieckUCKoKdCs=";
+  };
+in
 {
   # Nautilus Python 扩展。
   xdg.dataFile = {
-    "nautilus-python/extensions/video-to-audio.py".source = ./dotfiles/config/nautilus-python/video-to-audio.py;
+    "nautilus-python/extensions/video-to-audio.py".source =
+      ./dotfiles/config/nautilus-python/video-to-audio.py;
+    # 万象拼音的语法模型不由 nixpkgs 提供（上游 LTS 资产会覆盖，无法保证可复现）。
+    "fcitx5/rime/wanxiang-lts-zh-hans.gram".source = wanxiangGrammar;
     # Lunar Client desktop entry 覆盖。Lunar Client 每次启动会重写
     # 此文件，home-manager 激活时就会报 clobber 失败 —— force 让
     # nix 强制接管，不再被它挡路。
@@ -59,10 +68,9 @@
     "mimeapps.list".source = ./dotfiles/config/mimeapps.list;
     # mpv.conf 需要按 username 替换路径；运行时数据目录保持可写。
     "mpv/mpv.conf" = {
-      text = builtins.replaceStrings
-        [ "__NEKO_HOME__" ]
-        [ "/home/${username}" ]
-        (builtins.readFile ./dotfiles/mpv/mpv.conf);
+      text = builtins.replaceStrings [ "__NEKO_HOME__" ] [ "/home/${username}" ] (
+        builtins.readFile ./dotfiles/mpv/mpv.conf
+      );
       force = true;
     };
     "mpv/input.conf".source = ./dotfiles/mpv/input.conf;
@@ -97,10 +105,11 @@
       source = ./dotfiles/config/niri/binds.kdl;
       force = true;
     };
-    "niri/config.kdl".text = builtins.replaceStrings
-      [ "__NEKO_GIO_EXTRA_MODULES__" "__NEKO_HOME__" ]
-      [ "${pkgs.gvfs}/lib/gio/modules:${pkgs.dconf}/lib/gio/modules" "/home/${username}" ]
-      (builtins.readFile ./dotfiles/config/niri/config.kdl);
+    "niri/config.kdl".text =
+      builtins.replaceStrings
+        [ "__NEKO_GIO_EXTRA_MODULES__" "__NEKO_HOME__" ]
+        [ "${pkgs.gvfs}/lib/gio/modules:${pkgs.dconf}/lib/gio/modules" "/home/${username}" ]
+        (builtins.readFile ./dotfiles/config/niri/config.kdl);
     "niri/cursor.kdl".source = ./dotfiles/config/niri/cursor.kdl;
     "niri/layout.kdl".source = ./dotfiles/config/niri/layout.kdl;
     "niri/monitor.kdl".source = ./dotfiles/config/niri/monitor.kdl;
@@ -109,7 +118,8 @@
     "niri/effects_eyecare.kdl".source = ./dotfiles/config/niri/effects_eyecare.kdl;
     "niri/__custom__.kdl".source = ./dotfiles/config/niri/__custom__.kdl;
     "niri/input__custom__.kdl".source = ./dotfiles/config/niri/input__custom__.kdl;
-    "niri/scratchpad-items__custom__.toml".source = ./dotfiles/config/niri/scratchpad-items__custom__.toml;
+    "niri/scratchpad-items__custom__.toml".source =
+      ./dotfiles/config/niri/scratchpad-items__custom__.toml;
     # Noctalia hooks；config.toml 由 activation 提供可写副本。
     "noctalia/config.toml".force = true;
     "noctalia/theme-sync.sh".source = ./dotfiles/config/noctalia/theme-sync.sh;
@@ -125,7 +135,8 @@
     # Fastfetch / Starship。
     "fastfetch/config.jsonc".source = ./dotfiles/config/fastfetch/config.jsonc;
     "starship.toml".source = ./dotfiles/config/starship.toml;
-    "xdg-desktop-portal/niri-portals.conf".source = ./dotfiles/config/xdg-desktop-portal/niri-portals.conf;
+    "xdg-desktop-portal/niri-portals.conf".source =
+      ./dotfiles/config/xdg-desktop-portal/niri-portals.conf;
     "xdg-terminals.list".source = ./dotfiles/config/xdg-terminals.list;
     "xsettingsd/xsettingsd.conf".source = ./dotfiles/config/xsettingsd/xsettingsd.conf;
   };

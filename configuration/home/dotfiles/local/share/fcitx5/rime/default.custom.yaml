@@ -1,5 +1,7 @@
 patch:
+  __include: wanxiang_suggested_default:/
   schema_list:
+    - schema: wanxiang
     - schema: rime_ice
     - schema: luna_pinyin_simp
     - schema: double_pinyin_flypy
