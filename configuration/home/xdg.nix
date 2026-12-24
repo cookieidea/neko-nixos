@@ -14,6 +14,8 @@ in
       ./dotfiles/config/nautilus-python/video-to-audio.py;
     # 万象拼音的语法模型不由 nixpkgs 提供（上游 LTS 资产会覆盖，无法保证可复现）。
     "fcitx5/rime/wanxiang-lts-zh-hans.gram".source = wanxiangGrammar;
+    # nixpkgs 的 rime-wanxiang 删掉了上游 custom/ 模板；/pinyin 等斜杠指令要从这里取模板。
+    "fcitx5/rime/custom".source = "${pkgs.rime-wanxiang.src}/custom";
     # Lunar Client desktop entry 覆盖。Lunar Client 每次启动会重写
     # 此文件，home-manager 激活时就会报 clobber 失败 —— force 让
     # nix 强制接管，不再被它挡路。

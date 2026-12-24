@@ -15,7 +15,6 @@
         (fcitx5-rime.override {
           rimeDataPkgs = [
             rime-data
-            rime-ice
             rime-wanxiang
           ];
         })
