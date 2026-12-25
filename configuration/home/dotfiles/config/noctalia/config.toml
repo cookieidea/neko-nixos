@@ -11,6 +11,11 @@ enabled = true
 blur_intensity = 0.68999998457729816
 tint_intensity = 0.0
 
+
+# 通知吐司放到 top 层：全屏应用之上不显示（默认 overlay 会盖在全屏上）。
+[notification]
+layer = "top"
+
 [bar]
 order = ["bar"]
 
