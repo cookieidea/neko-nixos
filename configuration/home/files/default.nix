@@ -132,6 +132,7 @@
 
     # Fcitx5 配置和主题。
     ".local/share/fcitx5/rime/default.custom.yaml".source = ../dotfiles/local/share/fcitx5/rime/default.custom.yaml;
+    ".local/share/fcitx5/rime/wanxiang.custom.yaml".source = ../dotfiles/local/share/fcitx5/rime/wanxiang.custom.yaml;
     ".local/share/fcitx5/themes/Matugen/theme.conf".source = ../dotfiles/local/share/fcitx5/themes/Matugen/theme.conf;
     ".local/share/fcitx5/themes/default/theme.conf".source = ../dotfiles/local/share/fcitx5/themes/default/theme.conf;
 
