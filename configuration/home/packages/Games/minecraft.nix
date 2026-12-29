@@ -1,17 +1,15 @@
-{
-  pkgs,
-  bestclient,
-  selfPackages,
-  hmLib,
-  ...
+  {
+    pkgs,
+    selfPackages,
+    hmLib,
+    ...
 }:
 
 {
-  home.packages = with pkgs; [
-    # Wayland 版 Lunar Client。
-    hmLib.lunarclientWayland
-    bestclient.packages.${pkgs.stdenv.hostPlatform.system}.default
-
-    selfPackages.purevox
+    home.packages = with pkgs; [
+      # Wayland 版 Lunar Client。
+      hmLib.lunarclientWayland
+  
+      selfPackages.purevox
   ];
 }
