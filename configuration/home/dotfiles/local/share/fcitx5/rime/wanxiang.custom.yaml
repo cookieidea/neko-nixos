@@ -1,5 +1,0 @@
-patch:
-  # Preedit 显示：0=原编码，1=有声调，2=无声调。
-  # 用原编码时 nv 保持 nv，不会被还原成 nü；这样 SDL 的 X11 XIM 就不会
-  # 在 libX11 的 mblen 上因非 ASCII 预编辑文本死循环。
-  switches/@6/reset: 0
