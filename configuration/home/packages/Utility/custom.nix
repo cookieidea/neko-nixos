@@ -3,9 +3,14 @@
 let
   # 上游包的 makeWrapperArgs 里写死了 "${qtWrapperArgs[@]}"，新版 nixpkgs
   # 的 makeCWrapper 不接受这个字面量而报错。这里清空它，Qt 插件路径由
-  # wrapQtAppsHook 自己处理。
+  # wrapQtAppsHook 自己处理。上游还把 version 设为 flake 短 rev
+  # （如 f8a00d8），新 nixpkgs 的 pythonMetadataCheckPhase 会按 PEP 440
+  # 校验并拒绝；带 unstable- 前缀的版本会跳过该校验。
   bilihudPkg = (bilihud.packages.${pkgs.stdenv.hostPlatform.system}.default)
-    .overrideAttrs (_: { makeWrapperArgs = [ ]; });
+    .overrideAttrs (old: {
+      makeWrapperArgs = [ ];
+      version = "unstable-${old.version}";
+    });
 in
 {
   home.packages = with pkgs; [
