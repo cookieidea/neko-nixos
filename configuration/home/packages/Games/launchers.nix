@@ -13,6 +13,6 @@
 
   # we-proton 放进 Steam 的 compatibilitytools.d —— Steam 和 Bottles 都从
   # 这个目录扫 Proton 运行器（Bottles 不读 STEAM_EXTRA_COMPAT_TOOLS_PATHS）。
-  home.file.".local/share/Steam/compatibilitytools.d/we-proton-ge11-14-34".source =
+  home.file.".local/share/Steam/compatibilitytools.d/we-proton-${selfPackages.we-proton-bin.version}".source =
     selfPackages.we-proton-bin.steamcompattool;
 }

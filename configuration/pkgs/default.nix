@@ -20,6 +20,7 @@ let
 
     # 游戏。
     deadlock-mod-manager = pkgs.deadlock-mod-manager;
+    novaclient = pkgs.novaclient;
     we-proton-bin = pkgs.we-proton-bin;
 
     # 终端。
