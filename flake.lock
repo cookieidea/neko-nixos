@@ -42,26 +42,6 @@
         "url": "https://github.com/Axolotl-Launcher/Axolotl"
       }
     },
-    "bestclient": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797630713,
-        "narHash": "sha256-hflVPVRrfIm+o2l6NSKgB1Ba2N6A1gYvaBb7MR55XsU=",
-        "ref": "refs/heads/main",
-        "rev": "521cc654d3709e89b56963168815ae3bf3639525",
-        "revCount": 26756,
-        "type": "git",
-        "url": "https://github.com/BestProjectTeam/BestClient"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://github.com/BestProjectTeam/BestClient"
-      }
-    },
     "bilihud": {
       "inputs": {
         "blivedm": "blivedm",
@@ -997,7 +977,6 @@
       "inputs": {
         "agenix": "agenix",
         "axolotl-launcher": "axolotl-launcher",
-        "bestclient": "bestclient",
         "bilihud": "bilihud",
         "cooknixvim": "cooknixvim",
         "disko": "disko",

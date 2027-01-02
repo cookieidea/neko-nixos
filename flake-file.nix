@@ -82,10 +82,6 @@
         url = "github:locez/bilihud";
         inputs.nixpkgs.follows = "nixpkgs";
       };
-      bestclient = {
-        url = "git+https://github.com/BestProjectTeam/BestClient";
-        inputs.nixpkgs.follows = "nixpkgs";
-      };
       mark-shot = {
         url = "git+https://github.com/jswysnemc/mark-shot";
         inputs.nixpkgs.follows = "nixpkgs";

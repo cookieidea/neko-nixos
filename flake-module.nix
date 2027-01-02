@@ -16,7 +16,6 @@
         noctalia-plugins
         noctalia-community-plugins
         agenix
-        bestclient
         mark-shot
         llm-agents-nix
         nix-flatpak
@@ -69,7 +68,6 @@
             desktop
             username
             selfPackages
-            bestclient
             ;
         };
 
@@ -87,7 +85,6 @@
             noctalia
             noctalia-plugins
             noctalia-community-plugins
-            bestclient
             mark-shot
             llm-agents-nix
             hmLib
