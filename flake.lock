@@ -27,17 +27,17 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797612662,
-        "narHash": "sha256-hWpBfAAaI4k+ztNN2YVq5bvjE2tnPUK1aKTnhB5FR1I=",
+        "lastModified": 1798463480,
+        "narHash": "sha256-yfh4u3DeizLCtU0Cz2qj/EnG+3Ew6FAjqrBPqjyMQO4=",
         "ref": "HEAD",
-        "rev": "fe618c5da0f0dd1114adbe5ab8d7f4327fbe6093",
-        "revCount": 9518,
+        "rev": "8a7f64746a41d29f2d995f8906d9224b29edb3af",
+        "revCount": 9523,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/Axolotl-Launcher/Axolotl"
       },
       "original": {
-        "rev": "fe618c5da0f0dd1114adbe5ab8d7f4327fbe6093",
+        "rev": "8a7f64746a41d29f2d995f8906d9224b29edb3af",
         "type": "git",
         "url": "https://github.com/Axolotl-Launcher/Axolotl"
       }
@@ -733,11 +733,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
@@ -1025,11 +1025,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796551691,
-        "narHash": "sha256-6bXEjVZ9ZLtXiCQEyTBYIllCpCq3DokJT1bHLCYoWbw=",
+        "lastModified": 1798360360,
+        "narHash": "sha256-o/hgIfdzx63lANwiyxBLifR23vVS6jK6mreNfvka6Fo=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "3634862b2b099c01fad1fad1be7896458f22a279",
+        "rev": "571aca634c15edf0765a67167a4aa999f04324fe",
         "type": "github"
       },
       "original": {

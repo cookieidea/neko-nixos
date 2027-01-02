@@ -48,7 +48,7 @@
       url = "git+https://gitcode.com/ryantm/agenix.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    axolotl-launcher.url = "git+https://github.com/Axolotl-Launcher/Axolotl?rev=fe618c5da0f0dd1114adbe5ab8d7f4327fbe6093";
+    axolotl-launcher.url = "git+https://github.com/Axolotl-Launcher/Axolotl?rev=8a7f64746a41d29f2d995f8906d9224b29edb3af";
     bilihud = {
       url = "github:locez/bilihud";
       inputs.nixpkgs.follows = "nixpkgs";
